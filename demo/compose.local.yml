@@ -1,0 +1,11 @@
+services:
+  edge:
+    networks: [ingress, private, loopback]
+    ports:
+      - "127.0.0.1:4390:8080"
+  tunnel:
+    profiles: [published]
+
+networks:
+  loopback:
+    driver: bridge

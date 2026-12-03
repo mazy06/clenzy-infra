@@ -1,0 +1,21 @@
+# Démonstration du PMS Baitly dans le portfolio
+
+Cette cible embarque le client et le serveur Baitly complets avec le rôle habituel d’un hôte. Elle utilise des images Baitly, PostgreSQL, Keycloak, Redis, Kafka et Gotenberg dédiés. Elle ne se connecte à aucun réseau Docker de `app.clenzy.fr`. Les services métier n’ont pas de route réseau sortante. Le navigateur accède au proxy, et seul le connecteur Cloudflare a une sortie Internet en mode public.
+
+L’environnement contient deux logements, deux séjours, les jours bloqués correspondants, des tarifs saisonniers, une équipe, une demande et son intervention, une facture brouillon, un modèle d’e-mail et une règle d’automatisation désactivée. Deux fiches voyageurs sont créées via l’API native afin de conserver le chiffrement habituel. Le script SQL refuse une base dépourvue du marqueur créé à l’initialisation de la démo. Les volumes métier sont temporaires. Cette démo partage les données fictives entre visiteurs de sa propre instance.
+
+Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
+
+## Recette locale
+
+`bash demo/prepare-local.sh` crée les secrets locaux et le realm de démonstration. La configuration `demo/compose.yml` avec `demo/compose.local.yml` utilise le projet Compose `baitly-portfolio-local` et les images Baitly déjà présentes sur ce Mac. Le seul port publié est `127.0.0.1:4390`, et le tunnel est exclu. La page `http://127.0.0.1:4201/projets/baitly` interroge `http://localhost:4390/demo/status` avant d’afficher le cadre. Le panneau peut rester fermé avant le démarrage autorisé du PMS.
+
+Une fois la cible locale démarrée, ouvrir le cadre depuis le portfolio avec un navigateur vierge. Vérifier la connexion automatique, le planning et les pages Logements, Voyageurs, Interventions, Facturation, Documents et Automatisations depuis la navigation Baitly. Modifier un élément fictif et confirmer qu’aucun lien avec le staging n’est configuré.
+
+## Publication
+
+L’instance complète utilise davantage de ressources que le proxy du PMS partagé. Lancer `demo/check-capacity.py` avec la configuration Compose de la cible sur l’hôte envisagé. Réserver un hôte disposant de la marge requise si le VPS de staging reste sous ce seuil.
+
+`demo/deploy.sh` accepte les références par digest des images Baitly dans `DEMO_CLIENT_IMAGE` et `DEMO_SERVER_IMAGE`, sans inspection ni modification des conteneurs du staging. `demo/demo.env.example` décrit les valeurs à placer dans un fichier privé sur la cible. Configurer le tunnel dédié pour `demo.baitly.fr` vers `http://edge:8080`, avec `demo.baitly.fr` comme en-tête Host. Renseigner le jeton du tunnel dans `DEMO_CLOUDFLARE_TUNNEL_TOKEN` et l’origine HTTPS du portfolio dans `DEMO_PORTFOLIO_ORIGIN`.
+
+Après recette publique en iframe, renseigner `https://demo.baitly.fr/demo/launch` dans le champ `url` de `public/baitly-demo.json` du portfolio.

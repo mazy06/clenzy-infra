@@ -1,0 +1,66 @@
+(demo_https) {
+	header_up X-Forwarded-Proto {$DEMO_FORWARDED_PROTO:https}
+	header_up X-Forwarded-Port {$DEMO_FORWARDED_PORT:443}
+}
+
+http://{$DEMO_APP_HOST}:8080 {
+	header {
+		defer
+		-X-Frame-Options
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'self' {$DEMO_PORTFOLIO_ORIGIN}"
+	}
+
+	handle /demo/status {
+		header Access-Control-Allow-Origin {$DEMO_PORTFOLIO_ORIGIN}
+		header Cache-Control "no-store"
+		header Content-Type "application/json"
+		respond `{"ready":true}` 200
+	}
+
+	handle /demo/launch {
+		reverse_proxy launcher:8080 {
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+		}
+	}
+
+	@private path /admin* /realms/master/* /realms/baitly-demo/protocol/openid-connect/token /actuator/* /api/auth/register* /api/auth/forgot* /api/auth/reset*
+	handle @private {
+		respond 404
+	}
+
+	@deleteDemoAccount {
+		method DELETE
+		path /api/users/me /api/users/me/
+	}
+	handle @deleteDemoAccount {
+		respond 403
+	}
+
+	@crossSiteApi {
+		path /api/*
+		header_regexp Sec-Fetch-Site "^(same-site|cross-site)$"
+	}
+	handle @crossSiteApi {
+		respond 403
+	}
+
+	@pmsApi path /api/* /ws/*
+	handle @pmsApi {
+		reverse_proxy pms-server:8080 {
+			import demo_https
+		}
+	}
+
+	@identity path /realms/baitly-demo/* /resources/*
+	handle @identity {
+		reverse_proxy keycloak:8080 {
+			import demo_https
+		}
+	}
+
+	handle {
+		reverse_proxy pms-client:80 {
+			import demo_https
+		}
+	}
+}

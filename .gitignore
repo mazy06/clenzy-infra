@@ -40,3 +40,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 baitly-cloudflare-before.json
+
+# Environnement privé généré par la démo Baitly
+/demo-runtime/

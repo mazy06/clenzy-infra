@@ -7,10 +7,14 @@ services:
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
-      seed:
+      sample-guests:
         condition: service_completed_successfully
+      launcher:
+        condition: service_started
     environment:
       DEMO_APP_HOST: ${DEMO_APP_HOST:?}
+      DEMO_FORWARDED_PROTO: ${DEMO_FORWARDED_PROTO:-https}
+      DEMO_FORWARDED_PORT: ${DEMO_FORWARDED_PORT:-443}
       DEMO_PORTFOLIO_ORIGIN: ${DEMO_PORTFOLIO_ORIGIN:?}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
@@ -32,7 +36,7 @@ services:
   postgres:
     mem_limit: 1792m
     cpus: 0.65
-    image: baitly-demo-postgres:15
+    image: ${DEMO_POSTGRES_IMAGE:-baitly-demo-postgres:15}
     pull_policy: never
     environment:
       POSTGRES_DB: baitly_demo
@@ -98,7 +102,7 @@ services:
       KC_DB_USERNAME: baitly_demo_owner
       KC_DB_PASSWORD: ${DEMO_DB_PASSWORD:?}
       KC_HOSTNAME: ${DEMO_APP_HOST:?}
-      KC_HOSTNAME_URL: https://${DEMO_APP_HOST:?}
+      KC_HOSTNAME_URL: ${DEMO_APP_ORIGIN:?}
       KC_HTTP_ENABLED: 'true'
       KC_PROXY: edge
       KC_HEALTH_ENABLED: 'true'
@@ -132,7 +136,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/baitly_demo
       SPRING_DATASOURCE_USERNAME: baitly_demo_owner
       SPRING_DATASOURCE_PASSWORD: ${DEMO_DB_PASSWORD:?}
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: https://${DEMO_APP_HOST:?}/realms/baitly-demo
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${DEMO_APP_ORIGIN:?}/realms/baitly-demo
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/baitly-demo/protocol/openid-connect/certs
       KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
       KEYCLOAK_CLIENT_ID: clenzy-api
@@ -149,8 +153,9 @@ services:
       STRIPE_SECRET_KEY: ''
       STRIPE_WEBHOOK_SECRET: ''
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      FRONTEND_URL: https://${DEMO_APP_HOST:?}
-      ALLOWED_ORIGINS: https://${DEMO_APP_HOST:?}
+      FRONTEND_URL: ${DEMO_APP_ORIGIN:?}
+      ALLOWED_ORIGINS: ${DEMO_APP_ORIGIN:?}
+      CORS_ALLOWED_ORIGINS: ${DEMO_APP_ORIGIN:?}
       ASSISTANT_MULTI_AGENT_ENABLED: 'false'
       CHANNEX_ENABLED: 'false'
       IMAP_ENABLED: 'false'
@@ -177,9 +182,9 @@ services:
     pull_policy: never
     restart: unless-stopped
     environment:
-      VITE_API_BASE_URL: https://${DEMO_APP_HOST:?}
+      VITE_API_BASE_URL: ${DEMO_APP_ORIGIN:?}
       VITE_API_BASE_PATH: /api
-      VITE_KEYCLOAK_URL: https://${DEMO_APP_HOST:?}
+      VITE_KEYCLOAK_URL: ${DEMO_APP_ORIGIN:?}
       VITE_KEYCLOAK_REALM: baitly-demo
       VITE_KEYCLOAK_CLIENT_ID: clenzy-web
       VITE_APP_NAME: Baitly
@@ -190,7 +195,7 @@ services:
   seed:
     mem_limit: 96m
     cpus: 0.10
-    image: baitly-demo-postgres:15
+    image: ${DEMO_POSTGRES_IMAGE:-baitly-demo-postgres:15}
     pull_policy: never
     environment:
       PGHOST: postgres
@@ -203,6 +208,23 @@ services:
     depends_on:
       pms-server:
         condition: service_healthy
+    networks: [private]
+
+  sample-guests:
+    mem_limit: 64m
+    cpus: 0.10
+    image: python:3.12-alpine
+    read_only: true
+    command: ['python', '-B', '/demo/guest-seed.py']
+    environment:
+      DEMO_GUEST_PASSWORD: ${DEMO_GUEST_PASSWORD:?}
+      DEMO_LAUNCHER_SECRET: ${DEMO_LAUNCHER_SECRET:?}
+    volumes:
+      - ./guest-seed.py:/demo/guest-seed.py:ro
+      - ./launcher.py:/demo/launcher.py:ro
+    depends_on:
+      seed:
+        condition: service_completed_successfully
     networks: [private]
 
   launcher:
