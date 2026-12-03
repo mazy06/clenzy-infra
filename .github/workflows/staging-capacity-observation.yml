@@ -1,0 +1,60 @@
+name: Mesure seule de la capacité staging
+on:
+  push:
+    branches: [codex/staging-capacity-check-20261203]
+permissions:
+  contents: read
+jobs:
+  staging-capacity:
+    runs-on: ubuntu-latest
+    # Nom historique de l’environnement GitHub qui déploie app.clenzy.fr.
+    environment: production
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mesurer la RAM et le CPU disponibles sur le VPS du staging
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST != '' && secrets.VPS_HOST || vars.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER != '' && secrets.VPS_USER || vars.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || 22 }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ && "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$VPS_PORT" =~ ^[0-9]{1,5}$ && -n "$VPS_SSH_KEY" ]]
+
+          # Valeurs locales utilisées uniquement pour interpoler Compose et lire ses plafonds.
+          for name in DEMO_APP_HOST DEMO_PORTFOLIO_ORIGIN DEMO_CLOUDFLARE_TUNNEL_TOKEN \
+            DEMO_DB_PASSWORD DEMO_KAFKA_CLUSTER_ID DEMO_KEYCLOAK_ADMIN_PASSWORD \
+            DEMO_BACKEND_CLIENT_SECRET DEMO_JWT_SECRET DEMO_JASYPT_PASSWORD \
+            DEMO_GUEST_PASSWORD DEMO_LAUNCHER_SECRET DEMO_SERVER_IMAGE DEMO_CLIENT_IMAGE; do
+            export "$name=capacity-check"
+          done
+          limits=$(docker compose --env-file /dev/null -f demo/compose.yml config --format json |
+            python3 demo/check-capacity.py --budget)
+          read -r memory cpu <<< "$limits"
+          [[ "$memory" =~ ^[0-9]+$ && "$cpu" =~ ^[0-9]+\.[0-9]{2}$ ]]
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          umask 077
+          printf '%s\n' "$VPS_SSH_KEY" > "$ssh_dir/key"
+          if [[ -n "$VPS_KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+            host_check=yes
+          else
+            # Politique utilisée par le job SSH du staging lors du premier contact.
+            host_check=accept-new
+          fi
+          status=0
+          report=$(ssh -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o "StrictHostKeyChecking=$host_check" -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
+            -o ConnectTimeout=15 -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" \
+            "python3 -B - --required '$memory' '$cpu'" < demo/check-capacity.py) || status=$?
+          if [[ -n "$report" ]]; then
+            printf '%s' "$report" | openssl pkeyutl -encrypt -pubin -inkey demo/capacity-report-public.pem \
+              -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 > "$ssh_dir/report"
+            echo "BAITLY_CAPACITY_ENCRYPTED=$(base64 -w0 "$ssh_dir/report")"
+          fi
+          exit "$status"

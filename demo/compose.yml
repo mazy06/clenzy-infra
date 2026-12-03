@@ -1,0 +1,229 @@
+name: baitly-portfolio-demo
+
+services:
+  edge:
+    mem_limit: 96m
+    cpus: 0.15
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    environment:
+      DEMO_APP_HOST: ${DEMO_APP_HOST:?}
+      DEMO_PORTFOLIO_ORIGIN: ${DEMO_PORTFOLIO_ORIGIN:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [ingress, private]
+
+  tunnel:
+    mem_limit: 128m
+    cpus: 0.20
+    image: cloudflare/cloudflared:latest
+    command: ['tunnel', '--no-autoupdate', 'run']
+    restart: unless-stopped
+    depends_on:
+      edge:
+        condition: service_started
+    environment:
+      TUNNEL_TOKEN: ${DEMO_CLOUDFLARE_TUNNEL_TOKEN:?}
+    networks: [egress, ingress]
+
+  postgres:
+    mem_limit: 1792m
+    cpus: 0.65
+    image: baitly-demo-postgres:15
+    pull_policy: never
+    environment:
+      POSTGRES_DB: baitly_demo
+      POSTGRES_USER: baitly_demo_owner
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?}
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/10-demo.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data:size=1536m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U baitly_demo_owner -d baitly_demo']
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    networks: [private]
+
+  redis:
+    mem_limit: 128m
+    cpus: 0.15
+    image: redis:7-alpine
+    command: ['redis-server', '--save', '', '--appendonly', 'no', '--maxmemory', '96mb']
+    networks: [private]
+
+  kafka:
+    mem_limit: 1024m
+    cpus: 0.45
+    image: confluentinc/cp-kafka:7.6.0
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:29093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      CLUSTER_ID: ${DEMO_KAFKA_CLUSTER_ID:?}
+    tmpfs:
+      - /var/lib/kafka/data:size=384m,uid=1000,gid=1000,mode=0770
+    healthcheck:
+      test: ['CMD', 'kafka-broker-api-versions', '--bootstrap-server', 'localhost:9092']
+      interval: 10s
+      timeout: 8s
+      retries: 20
+      start_period: 60s
+    networks: [private]
+
+  keycloak:
+    mem_limit: 768m
+    cpus: 0.40
+    image: quay.io/keycloak/keycloak:24.0.5
+    command: ['start', '--import-realm']
+    environment:
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx448m
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/baitly_demo_identity
+      KC_DB_USERNAME: baitly_demo_owner
+      KC_DB_PASSWORD: ${DEMO_DB_PASSWORD:?}
+      KC_HOSTNAME: ${DEMO_APP_HOST:?}
+      KC_HOSTNAME_URL: https://${DEMO_APP_HOST:?}
+      KC_HTTP_ENABLED: 'true'
+      KC_PROXY: edge
+      KC_HEALTH_ENABLED: 'true'
+      KEYCLOAK_ADMIN: demo-admin
+      KEYCLOAK_ADMIN_PASSWORD: ${DEMO_KEYCLOAK_ADMIN_PASSWORD:?}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../demo-runtime/realm.json:/opt/keycloak/data/import/baitly-demo.json:ro
+    networks: [private]
+
+  gotenberg:
+    mem_limit: 384m
+    cpus: 0.25
+    image: gotenberg/gotenberg:8
+    networks: [private]
+
+  pms-server:
+    mem_limit: 1280m
+    cpus: 0.75
+    image: ${DEMO_SERVER_IMAGE:?}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=55
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_MAIN_ALLOW_BEAN_DEFINITION_OVERRIDING: 'true'
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_LIQUIBASE_ENABLED: 'true'
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/baitly_demo
+      SPRING_DATASOURCE_USERNAME: baitly_demo_owner
+      SPRING_DATASOURCE_PASSWORD: ${DEMO_DB_PASSWORD:?}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: https://${DEMO_APP_HOST:?}/realms/baitly-demo
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/baitly-demo/protocol/openid-connect/certs
+      KEYCLOAK_AUTH_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_CLIENT_ID: clenzy-api
+      KEYCLOAK_CLIENT_SECRET: ${DEMO_BACKEND_CLIENT_SECRET:?}
+      KEYCLOAK_REALM: baitly-demo
+      KEYCLOAK_ADMIN_USERNAME: demo-admin
+      KEYCLOAK_ADMIN_PASSWORD: ${DEMO_KEYCLOAK_ADMIN_PASSWORD:?}
+      JWT_SECRET: ${DEMO_JWT_SECRET:?}
+      JASYPT_ENCRYPTOR_PASSWORD: ${DEMO_JASYPT_PASSWORD:?}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PASSWORD: ''
+      STRIPE_PUBLISHABLE_KEY: ''
+      STRIPE_SECRET_KEY: ''
+      STRIPE_WEBHOOK_SECRET: ''
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      FRONTEND_URL: https://${DEMO_APP_HOST:?}
+      ALLOWED_ORIGINS: https://${DEMO_APP_HOST:?}
+      ASSISTANT_MULTI_AGENT_ENABLED: 'false'
+      CHANNEX_ENABLED: 'false'
+      IMAP_ENABLED: 'false'
+      MAIL_HOST: localhost
+      MANAGEMENT_HEALTH_MAIL_ENABLED: 'false'
+      GOTENBERG_URL: http://gotenberg:3000
+    tmpfs:
+      - /app/uploads:size=128m,mode=1777
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks: [private]
+
+  pms-client:
+    mem_limit: 96m
+    cpus: 0.10
+    image: ${DEMO_CLIENT_IMAGE:?}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: https://${DEMO_APP_HOST:?}
+      VITE_API_BASE_PATH: /api
+      VITE_KEYCLOAK_URL: https://${DEMO_APP_HOST:?}
+      VITE_KEYCLOAK_REALM: baitly-demo
+      VITE_KEYCLOAK_CLIENT_ID: clenzy-web
+      VITE_APP_NAME: Baitly
+      VITE_ENV: production
+      VITE_BAITLY_CAPTCHA_ENABLED: 'false'
+    networks: [private]
+
+  seed:
+    mem_limit: 96m
+    cpus: 0.10
+    image: baitly-demo-postgres:15
+    pull_policy: never
+    environment:
+      PGHOST: postgres
+      PGUSER: baitly_demo_owner
+      PGDATABASE: baitly_demo
+      PGPASSWORD: ${DEMO_DB_PASSWORD:?}
+    command: ['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-f', '/demo/seed.sql']
+    volumes:
+      - ./seed.sql:/demo/seed.sql:ro
+    depends_on:
+      pms-server:
+        condition: service_healthy
+    networks: [private]
+
+  launcher:
+    mem_limit: 96m
+    cpus: 0.15
+    image: python:3.12-alpine
+    command: ['python', '/demo/launcher.py']
+    restart: unless-stopped
+    read_only: true
+    user: '65534:65534'
+    environment:
+      DEMO_GUEST_PASSWORD: ${DEMO_GUEST_PASSWORD:?}
+      DEMO_LAUNCHER_SECRET: ${DEMO_LAUNCHER_SECRET:?}
+      DEMO_PORTFOLIO_ORIGIN: ${DEMO_PORTFOLIO_ORIGIN:?}
+    volumes:
+      - ./launcher.py:/demo/launcher.py:ro
+    networks: [private]
+
+networks:
+  egress:
+  ingress:
+    internal: true
+  private:
+    internal: true
