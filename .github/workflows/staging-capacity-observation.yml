@@ -1,7 +1,7 @@
-name: Mesure seule de la capacité staging
+name: Profil de ressources du staging
 on:
   push:
-    branches: [codex/staging-capacity-check-20261203]
+    branches: [codex/staging-resource-profile-20261203]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Mesurer la RAM et le CPU disponibles sur le VPS du staging
+      - name: Relever les ressources des services en lecture seule
         env:
           VPS_HOST: ${{ secrets.VPS_HOST != '' && secrets.VPS_HOST || vars.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER != '' && secrets.VPS_USER || vars.VPS_USER }}
@@ -23,18 +23,6 @@ jobs:
           set -euo pipefail
           [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ && "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
           [[ "$VPS_PORT" =~ ^[0-9]{1,5}$ && -n "$VPS_SSH_KEY" ]]
-
-          # Valeurs locales utilisées uniquement pour interpoler Compose et lire ses plafonds.
-          for name in DEMO_APP_HOST DEMO_PORTFOLIO_ORIGIN DEMO_CLOUDFLARE_TUNNEL_TOKEN \
-            DEMO_DB_PASSWORD DEMO_KAFKA_CLUSTER_ID DEMO_KEYCLOAK_ADMIN_PASSWORD \
-            DEMO_BACKEND_CLIENT_SECRET DEMO_JWT_SECRET DEMO_JASYPT_PASSWORD \
-            DEMO_GUEST_PASSWORD DEMO_LAUNCHER_SECRET DEMO_SERVER_IMAGE DEMO_CLIENT_IMAGE; do
-            export "$name=capacity-check"
-          done
-          limits=$(docker compose --env-file /dev/null -f demo/compose.yml config --format json |
-            python3 demo/check-capacity.py --budget)
-          read -r memory cpu <<< "$limits"
-          [[ "$memory" =~ ^[0-9]+$ && "$cpu" =~ ^[0-9]+\.[0-9]{2}$ ]]
 
           ssh_dir=$(mktemp -d)
           trap 'rm -rf "$ssh_dir"' EXIT
@@ -51,10 +39,13 @@ jobs:
           report=$(ssh -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
             -o "StrictHostKeyChecking=$host_check" -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
             -o ConnectTimeout=15 -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" \
-            "python3 -B - --required '$memory' '$cpu'" < demo/check-capacity.py) || status=$?
+            'python3 -B -' < demo/profile-staging.py) || status=$?
           if [[ -n "$report" ]]; then
-            printf '%s' "$report" | openssl pkeyutl -encrypt -pubin -inkey demo/capacity-report-public.pem \
-              -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 > "$ssh_dir/report"
-            echo "BAITLY_CAPACITY_ENCRYPTED=$(base64 -w0 "$ssh_dir/report")"
+            openssl rand -hex 32 > "$ssh_dir/password"
+            openssl pkeyutl -encrypt -pubin -inkey demo/capacity-report-public.pem \
+              -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$ssh_dir/password" -out "$ssh_dir/encrypted-key"
+            printf '%s' "$report" | openssl enc -aes-256-cbc -salt -pbkdf2 -pass "file:$ssh_dir/password" > "$ssh_dir/report"
+            echo "BAITLY_PROFILE_KEY=$(base64 -w0 "$ssh_dir/encrypted-key")"
+            echo "BAITLY_PROFILE_DATA=$(base64 -w0 "$ssh_dir/report")"
           fi
           exit "$status"
