@@ -1,7 +1,7 @@
-name: Profil de ressources du staging
+name: Qualification de la démo Baitly partagée
 on:
   push:
-    branches: [codex/staging-resource-profile-20261203]
+    branches: [codex/shared-baitly-demo-preflight-20261203]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Relever les ressources des services en lecture seule
+      - name: Vérifier la capacité et la configuration en lecture seule
         env:
           VPS_HOST: ${{ secrets.VPS_HOST != '' && secrets.VPS_HOST || vars.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER != '' && secrets.VPS_USER || vars.VPS_USER }}
@@ -39,7 +39,7 @@ jobs:
           report=$(ssh -i "$ssh_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
             -o "StrictHostKeyChecking=$host_check" -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
             -o ConnectTimeout=15 -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" \
-            'python3 -B -' < demo/profile-staging.py) || status=$?
+            'python3 -B -' < demo/check-shared-staging.py) || status=$?
           if [[ -n "$report" ]]; then
             openssl rand -hex 32 > "$ssh_dir/password"
             openssl pkeyutl -encrypt -pubin -inkey demo/capacity-report-public.pem \
