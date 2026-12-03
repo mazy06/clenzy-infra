@@ -1,0 +1,51 @@
+name: baitly-shared-portfolio-demo
+services:
+  edge:
+    image: caddy:2.10-alpine
+    mem_limit: 96m
+    cpus: 0.15
+    restart: unless-stopped
+    environment:
+      DEMO_PORTFOLIO_ORIGIN: ${DEMO_PORTFOLIO_ORIGIN:?}
+      DEMO_GATEWAY_SECRET: ${DEMO_GATEWAY_SECRET:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [ingress, launch, staging]
+
+  launcher:
+    image: python:3.13-alpine
+    mem_limit: 64m
+    cpus: 0.15
+    restart: unless-stopped
+    command: ["python", "-B", "/app/launcher.py"]
+    read_only: true
+    environment:
+      DEMO_PORTFOLIO_ORIGIN: ${DEMO_PORTFOLIO_ORIGIN:?}
+      DEMO_GATEWAY_SECRET: ${DEMO_GATEWAY_SECRET:?}
+      DEMO_SUBJECT: ${DEMO_SUBJECT:?}
+      DEMO_ORGANIZATION_ID: ${DEMO_ORGANIZATION_ID:?}
+      DEMO_GUEST_PASSWORD: ${DEMO_GUEST_PASSWORD:?}
+      DEMO_LAUNCHER_SECRET: ${DEMO_LAUNCHER_SECRET:?}
+    volumes:
+      - ./launcher.py:/app/launcher.py:ro
+    networks: [launch, staging]
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    mem_limit: 128m
+    cpus: 0.20
+    command: ["tunnel", "--no-autoupdate", "run"]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${DEMO_CLOUDFLARE_TUNNEL_TOKEN:?}
+    networks: [ingress, egress]
+
+networks:
+  staging:
+    external: true
+    name: clenzy-network
+  ingress:
+    internal: true
+  launch:
+    internal: true
+  egress:

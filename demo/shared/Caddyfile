@@ -1,0 +1,63 @@
+{
+	admin off
+}
+
+http://demo.baitly.fr:8080 {
+	header {
+		defer
+		-X-Frame-Options
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' {$DEMO_PORTFOLIO_ORIGIN}"
+	}
+
+	handle /demo/launch {
+		reverse_proxy launcher:8080 {
+			header_up X-Baitly-Visitor-IP {http.request.header.CF-Connecting-IP}
+		}
+	}
+
+	handle /baitly-config.js {
+		header Content-Type "application/javascript; charset=utf-8"
+		header Cache-Control "no-store"
+		respond `window.__baitlyConfig = {
+		VITE_API_BASE_URL: "https://demo.baitly.fr",
+		VITE_API_BASE_PATH: "/api",
+		VITE_APP_URL: "https://demo.baitly.fr",
+		VITE_KEYCLOAK_URL: "https://demo.baitly.fr/identity",
+		VITE_KEYCLOAK_REALM: "clenzy",
+		VITE_KEYCLOAK_CLIENT_ID: "baitly-demo-launcher",
+		VITE_ENV: "portfolio-demo"}
+		;` 200
+	}
+
+	@api path /api /api/*
+	handle @api {
+		vars demoOrigin {http.request.header.Origin}
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy clenzy-server:8080 {
+			header_up -Authorization
+			header_up -X-Refresh-Token
+			header_up -Origin
+			header_up X-Baitly-Portfolio-Origin {vars.demoOrigin}
+			header_up X-Forwarded-Proto https
+			header_up X-Forwarded-Port 443
+			header_up X-Baitly-Portfolio-Gateway {$DEMO_GATEWAY_SECRET}
+			header_down -Set-Cookie
+		}
+	}
+
+	@unavailable path /identity/* /ws /ws/* /admin/* /realms/* /resources/* /actuator/*
+	handle @unavailable {
+		respond 404
+	}
+
+	handle {
+		reverse_proxy clenzy-frontend:80 {
+			header_up -Cookie
+			header_up -Authorization
+			header_up -X-Baitly-Portfolio-Gateway
+			header_down -Set-Cookie
+		}
+	}
+}
