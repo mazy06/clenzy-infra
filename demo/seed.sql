@@ -20,42 +20,46 @@ BEGIN
   IF EXISTS (SELECT 1 FROM organizations WHERE slug = 'portfolio-demo') THEN
     RETURN;
   END IF;
+  SELECT id INTO owner_id
+  FROM users
+  WHERE keycloak_id = '37d947e2-1559-4cca-94f8-335da67528ce'
+    AND organization_id IS NULL AND role = 'HOST' AND status = 'ACTIVE';
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Le compte fictif doit être provisionné par le PMS avant le peuplement';
+  END IF;
   IF EXISTS (SELECT 1 FROM organizations WHERE type <> 'SYSTEM')
-      OR EXISTS (SELECT 1 FROM users WHERE role NOT IN ('SUPER_ADMIN', 'SUPER_MANAGER')) THEN
+      OR EXISTS (SELECT 1 FROM users WHERE id <> owner_id AND role NOT IN ('SUPER_ADMIN', 'SUPER_MANAGER')) THEN
     RAISE EXCEPTION 'La base de démonstration contient déjà des données métier';
   END IF;
 
   INSERT INTO organizations (name, type, slug)
   VALUES ('Baitly Démonstration', 'INDIVIDUAL', 'portfolio-demo') RETURNING id INTO org_id;
 
-  INSERT INTO users (first_name, last_name, email, email_verified, deferred_payment, role,
-                     status, keycloak_id, organization_id, created_at)
-  VALUES ('Visiteur', 'Démo', 'visiteur@example.invalid', true, false, 'HOST', 'ACTIVE',
-          '37d947e2-1559-4cca-94f8-335da67528ce', org_id, now()) RETURNING id INTO owner_id;
+  UPDATE users SET organization_id = org_id WHERE id = owner_id;
   INSERT INTO organization_members (organization_id, user_id, role_in_org)
-  VALUES (org_id, owner_id, 'MANAGER');
+  VALUES (org_id, owner_id, 'OWNER');
 
   INSERT INTO properties (name, address, city, country, postal_code, type, status, owner_id,
                           organization_id, bathroom_count, bedroom_count, max_guests,
-                          nightly_price, booking_engine_visible, created_at)
+                          nightly_price, booking_engine_visible, maintenance_contract, created_at)
   VALUES ('Atelier des Docks', '1 avenue fictive', 'Marseille', 'France', '13002', 'APARTMENT',
-          'ACTIVE', owner_id, org_id, 1, 2, 4, 120, false, now())
+          'ACTIVE', owner_id, org_id, 1, 2, 4, 120, false, false, now())
   RETURNING id INTO lodge_id;
   INSERT INTO reservations (property_id, organization_id, guest_name, guest_count, check_in,
-                            check_out, source, status, total_price, confirmation_code)
+                            check_out, source, status, total_price, confirmation_code, payment_collection)
   VALUES (lodge_id, org_id, 'Camille Démo', 2, CURRENT_DATE, CURRENT_DATE + 3, 'direct',
-          'confirmed', 360, 'DEMO-PORTE-01');
+          'confirmed', 360, 'DEMO-PORTE-01', 'PMS');
 
   INSERT INTO properties (name, address, city, country, postal_code, type, status, owner_id,
                           organization_id, bathroom_count, bedroom_count, max_guests,
-                          nightly_price, booking_engine_visible, created_at)
+                          nightly_price, booking_engine_visible, maintenance_contract, created_at)
   VALUES ('Terrasse du Port', '2 avenue fictive', 'Nice', 'France', '06300', 'APARTMENT',
-          'ACTIVE', owner_id, org_id, 1, 2, 4, 145, false, now())
+          'ACTIVE', owner_id, org_id, 1, 2, 4, 145, false, false, now())
   RETURNING id INTO lodge_id;
   INSERT INTO reservations (property_id, organization_id, guest_name, guest_count, check_in,
-                            check_out, source, status, total_price, confirmation_code)
+                            check_out, source, status, total_price, confirmation_code, payment_collection)
   VALUES (lodge_id, org_id, 'Lou Démo', 2, CURRENT_DATE + 2, CURRENT_DATE + 5, 'direct',
-          'confirmed', 435, 'DEMO-PORTE-02');
+          'confirmed', 435, 'DEMO-PORTE-02', 'PMS');
 
   INSERT INTO calendar_days (organization_id, property_id, date, status, reservation_id, nightly_price, source)
   SELECT org_id, r.property_id, day::date, 'BOOKED', r.id, p.nightly_price, 'direct'
@@ -106,4 +110,5 @@ BEGIN
 
 END
 $$;
+\ir demo-permissions.sql
 COMMIT;

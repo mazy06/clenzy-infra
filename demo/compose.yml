@@ -101,7 +101,6 @@ services:
       KC_DB_URL: jdbc:postgresql://postgres:5432/baitly_demo_identity
       KC_DB_USERNAME: baitly_demo_owner
       KC_DB_PASSWORD: ${DEMO_DB_PASSWORD:?}
-      KC_HOSTNAME: ${DEMO_APP_HOST:?}
       KC_HOSTNAME_URL: ${DEMO_APP_ORIGIN:?}
       KC_HTTP_ENABLED: 'true'
       KC_PROXY: edge
@@ -113,6 +112,20 @@ services:
         condition: service_healthy
     volumes:
       - ../demo-runtime/realm.json:/opt/keycloak/data/import/baitly-demo.json:ro
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          IFS= read -r status <&3
+          [[ "$$status" == 'HTTP/1.1 200 '* ]]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 60s
     networks: [private]
 
   gotenberg:
@@ -152,6 +165,8 @@ services:
       STRIPE_PUBLISHABLE_KEY: ''
       STRIPE_SECRET_KEY: ''
       STRIPE_WEBHOOK_SECRET: ''
+      STRIPE_SUCCESS_URL: ${DEMO_APP_ORIGIN:?}/interventions/payment/success
+      STRIPE_CANCEL_URL: ${DEMO_APP_ORIGIN:?}/interventions/payment/cancel
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       FRONTEND_URL: ${DEMO_APP_ORIGIN:?}
       ALLOWED_ORIGINS: ${DEMO_APP_ORIGIN:?}
@@ -170,9 +185,15 @@ services:
       kafka:
         condition: service_healthy
       keycloak:
-        condition: service_started
+        condition: service_healthy
       redis:
         condition: service_started
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -sf http://localhost:8080/actuator/health || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 180s
     networks: [private]
 
   pms-client:
@@ -205,17 +226,18 @@ services:
     command: ['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-f', '/demo/seed.sql']
     volumes:
       - ./seed.sql:/demo/seed.sql:ro
+      - ./demo-permissions.sql:/demo/demo-permissions.sql:ro
     depends_on:
-      pms-server:
-        condition: service_healthy
+      sample-account:
+        condition: service_completed_successfully
     networks: [private]
 
-  sample-guests:
+  sample-account: &sample-provisioner
     mem_limit: 64m
     cpus: 0.10
     image: python:3.12-alpine
     read_only: true
-    command: ['python', '-B', '/demo/guest-seed.py']
+    command: ['python', '-B', '/demo/guest-seed.py', '--profile-only']
     environment:
       DEMO_GUEST_PASSWORD: ${DEMO_GUEST_PASSWORD:?}
       DEMO_LAUNCHER_SECRET: ${DEMO_LAUNCHER_SECRET:?}
@@ -223,9 +245,16 @@ services:
       - ./guest-seed.py:/demo/guest-seed.py:ro
       - ./launcher.py:/demo/launcher.py:ro
     depends_on:
+      pms-server:
+        condition: service_healthy
+    networks: [private]
+
+  sample-guests:
+    <<: *sample-provisioner
+    command: ['python', '-B', '/demo/guest-seed.py']
+    depends_on:
       seed:
         condition: service_completed_successfully
-    networks: [private]
 
   launcher:
     mem_limit: 96m

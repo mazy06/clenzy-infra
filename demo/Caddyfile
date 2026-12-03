@@ -58,6 +58,16 @@ http://{$DEMO_APP_HOST}:8080 {
 		}
 	}
 
+	@builtClient file {
+		root /srv/baitly
+		try_files {path} /index.html
+	}
+	handle @builtClient {
+		root * /srv/baitly
+		rewrite * {http.matchers.file.relative}
+		file_server
+	}
+
 	handle {
 		reverse_proxy pms-client:80 {
 			import demo_https

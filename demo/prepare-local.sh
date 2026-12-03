@@ -2,6 +2,12 @@
 # Prépare les paramètres d'une démo limitée à la machine locale.
 set -euo pipefail
 
+dist=${1:?Indiquer le répertoire dist du client Baitly compilé}
+dist=$(cd -- "$dist" && pwd)
+[[ -f "$dist/index.html" && -d "$dist/assets" ]] || {
+    echo 'Le répertoire ne contient pas un build Vite du client Baitly.' >&2
+    exit 1
+}
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
 runtime=demo-runtime
@@ -29,5 +35,28 @@ if [[ ! -s "$runtime/realm.json" ]]; then
     python3 -B demo/render-realm.py
     chmod 644 "$runtime/realm.json"
 fi
+
+install -d -m 755 "$runtime/client"
+cp -R "$dist/." "$runtime/client/"
+python3 - <<'CONFIG'
+import json
+import os
+from pathlib import Path
+
+origin = os.environ["DEMO_APP_ORIGIN"]
+config = {
+    "VITE_API_BASE_URL": origin,
+    "VITE_API_BASE_PATH": "/api",
+    "VITE_KEYCLOAK_URL": origin,
+    "VITE_KEYCLOAK_REALM": "baitly-demo",
+    "VITE_KEYCLOAK_CLIENT_ID": "clenzy-web",
+    "VITE_APP_NAME": "Baitly",
+    "VITE_APP_URL": origin,
+    "VITE_ENV": "portfolio-demo",
+    "VITE_BAITLY_CAPTCHA_ENABLED": "false",
+}
+Path("demo-runtime/client/baitly-config.js").write_text("window.__baitlyConfig = " + json.dumps(config) + ";\n")
+CONFIG
+chmod a+r "$runtime/client/baitly-config.js"
 
 printf 'Configuration locale générée dans %s/%s\n' "$root" "$envfile"

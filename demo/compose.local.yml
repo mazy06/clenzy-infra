@@ -1,8 +1,12 @@
 services:
   edge:
+    volumes:
+      - ../demo-runtime/client:/srv/baitly:ro
     networks: [ingress, private, loopback]
     ports:
       - "127.0.0.1:4390:8080"
+  pms-client:
+    profiles: [published]
   tunnel:
     profiles: [published]
 
