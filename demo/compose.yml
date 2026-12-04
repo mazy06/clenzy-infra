@@ -297,6 +297,7 @@ services:
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/pricing.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/vouchers.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "guides=$$(cat /demo/welcome-guides.json)" -f /demo/welcome-guides.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/quotes.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
@@ -312,6 +313,7 @@ services:
       - ./vouchers.sql:/demo/vouchers.sql:ro
       - ./welcome-guides.json:/demo/welcome-guides.json:ro
       - ./welcome-guides.sql:/demo/welcome-guides.sql:ro
+      - ./quotes.sql:/demo/quotes.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully

@@ -22,6 +22,8 @@ L’écran Promos & Vouchers contient sept codes et cinq campagnes automatiques 
 
 L’écran Livret d’accueil contient un livret en français pour chacun des douze logements. Les photos proviennent du catalogue de la démo. Le PMS enregistre et chiffre les identifiants fictifs d’accès et de Wi-Fi via son API. Les deux bonnes adresses de chaque livret correspondent à des lieux réels documentés dans `welcome-guides.json`.
 
+L’écran Devis contient douze offres détaillées liées aux interventions et six demandes adressées aux prestataires fictifs du catalogue. Les dossiers illustrent l’attente de réponse, la décision, l’acceptation, le refus, l’expiration et le retrait. Le chargement ne crée ni paiement ni notification.
+
 Le catalogue des prestataires contient 50 fiches fictives réparties dans 10 communes. Chaque fiche a un portrait, une zone d’intervention, deux offres tarifées et un emploi du temps hebdomadaire. Cinq fiches utilisent un rayon, quarante et une couvrent une ou plusieurs communes et quatre couvrent deux arrondissements de Marseille. Les offres utilisent le référentiel du PMS et les fiches sont rattachées au catalogue interne de l’organisation de démonstration.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
