@@ -1,0 +1,17 @@
+[
+  {"code": "lea", "first_name": "Léa", "last_name": "Marchand", "user_role": "SUPERVISOR", "team": "escale", "team_role": "LEADER"},
+  {"code": "tom", "first_name": "Thomas", "last_name": "Valette", "user_role": "HOUSEKEEPER", "team": "escale", "team_role": "HOUSEKEEPER"},
+  {"code": "ines", "first_name": "Inès", "last_name": "Garcia", "user_role": "HOUSEKEEPER", "team": "escale", "team_role": "HOUSEKEEPER"},
+  {"code": "nora", "first_name": "Nora", "last_name": "Besson", "user_role": "SUPERVISOR", "team": "riviera", "team_role": "LEADER"},
+  {"code": "maelle", "first_name": "Maëlle", "last_name": "Costa", "user_role": "HOUSEKEEPER", "team": "riviera", "team_role": "HOUSEKEEPER"},
+  {"code": "yassine", "first_name": "Yassine", "last_name": "Messaoud", "user_role": "HOUSEKEEPER", "team": "riviera", "team_role": "HOUSEKEEPER"},
+  {"code": "hugo", "first_name": "Hugo", "last_name": "Sanchez", "user_role": "TECHNICIAN", "team": "tech", "team_role": "LEADER"},
+  {"code": "samir", "first_name": "Samir", "last_name": "Collet", "user_role": "TECHNICIAN", "team": "tech", "team_role": "TECHNICIAN"},
+  {"code": "jade", "first_name": "Jade", "last_name": "Martin", "user_role": "TECHNICIAN", "team": "tech", "team_role": "TECHNICIAN"},
+  {"code": "romane", "first_name": "Romane", "last_name": "Morel", "user_role": "LAUNDRY", "team": "linge", "team_role": "LEADER"},
+  {"code": "pierre", "first_name": "Pierre", "last_name": "Rivière", "user_role": "LAUNDRY", "team": "linge", "team_role": "LAUNDRY"},
+  {"code": "amina", "first_name": "Amina", "last_name": "Leroy", "user_role": "SUPERVISOR", "team": "accueil", "team_role": "LEADER"},
+  {"code": "luca", "first_name": "Luca", "last_name": "Fabre", "user_role": "SUPERVISOR", "team": "accueil", "team_role": "SUPERVISOR"},
+  {"code": "lina", "first_name": "Lina", "last_name": "Blanc", "user_role": "EXTERIOR_TECH", "team": "exterieur", "team_role": "LEADER"},
+  {"code": "noe", "first_name": "Noé", "last_name": "Arnaud", "user_role": "EXTERIOR_TECH", "team": "exterieur", "team_role": "EXTERIOR_TECH"}
+]
