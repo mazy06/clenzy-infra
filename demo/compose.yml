@@ -266,7 +266,17 @@ services:
 
   sample-guests:
     <<: *sample-provisioner
-    command: ['python', '-B', '/demo/guest-seed.py']
+    command:
+      - sh
+      - -ec
+      - |
+        python -B /demo/guest-seed.py
+        python -B /demo/guest-seed.py --welcome-guides
+    volumes:
+      - ./guest-seed.py:/demo/guest-seed.py:ro
+      - ./launcher.py:/demo/launcher.py:ro
+      - ./catalog.json:/demo/catalog.json:ro
+      - ./welcome-guides.json:/demo/welcome-guides.json:ro
     depends_on:
       seed:
         condition: service_completed_successfully
@@ -286,6 +296,7 @@ services:
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/consumables.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/pricing.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/vouchers.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "guides=$$(cat /demo/welcome-guides.json)" -f /demo/welcome-guides.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
@@ -299,6 +310,8 @@ services:
       - ./consumables.sql:/demo/consumables.sql:ro
       - ./pricing.sql:/demo/pricing.sql:ro
       - ./vouchers.sql:/demo/vouchers.sql:ro
+      - ./welcome-guides.json:/demo/welcome-guides.json:ro
+      - ./welcome-guides.sql:/demo/welcome-guides.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully

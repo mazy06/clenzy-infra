@@ -1,0 +1,158 @@
+[
+  {
+    "handle": "camille", "wifiName": "Baitly-Demo-Docks",
+    "welcome": "Bienvenue à Marseille ! Le grand atelier est idéal pour se retrouver autour de la table après une balade sur les quais.",
+    "arrival": "À partir de 15 h, repérez la porte vitrée marquée Atelier dans le scénario de démo. Le boîtier de clés se trouve à gauche de la porte. Après avoir pris la clé, refermez le boîtier.",
+    "parking": "Arrêt Joliette pour arriver en métro. Si vous venez en voiture, déposez les bagages avant de rejoindre un parking public du quartier.",
+    "departure": "Avant 11 h, videz le réfrigérateur, fermez les fenêtres de l’atelier et remettez la clé dans le boîtier.",
+    "rules": "Gardez le passage commun dégagé. Après 22 h, baissez le volume près des grandes fenêtres. Triez verre et emballages avant votre départ.",
+    "tip": "Les consignes de la plaque de cuisson sont dans le tiroir sous le plan de travail.",
+    "pois": [
+      {"category":"SHOPPING","name":"Les Docks Village","type":"Commerces et restauration","address":"10 place de la Joliette, 13002 Marseille","note":"Pour les courses et une pause déjeuner dans les anciens docks.","source":"https://www.lesdocks-marseille.com/acces"},
+      {"category":"ATTRACTION","name":"Mucem","type":"Musée","address":"Esplanade du J4, 13002 Marseille","note":"Pour les expositions et la promenade entre le J4 et le fort Saint-Jean.","source":"https://mucem.org/infos-pratiques/comment-venir-au-mucem/"}
+    ]
+  },
+  {
+    "handle": "lou", "wifiName": "Baitly-Demo-Port",
+    "welcome": "Bienvenue près du port de Nice. Posez vos valises et profitez de la terrasse avant de partir vers le Vieux-Nice.",
+    "arrival": "À partir de 15 h, utilisez l’interphone Terrasse du Port dans le scénario de démo. La boîte à clés est sur le palier, à droite de la porte.",
+    "parking": "Privilégiez le tram jusqu’à Port Lympia ou un parking public du quartier. Laissez le portail de l’immeuble libre.",
+    "departure": "Avant 11 h, rentrez les coussins de terrasse, fermez la baie vitrée et remettez la clé dans le boîtier.",
+    "rules": "Ne laissez rien sur le garde-corps. La terrasse est réservée aux voyageurs déclarés, avec calme après 22 h.",
+    "tip": "Par grand vent, repliez le parasol et rangez-le contre le mur de la terrasse.",
+    "pois": [
+      {"category":"GROCERY","name":"Marché du Cours Saleya","type":"Produits frais et fleurs","address":"Cours Saleya, 06300 Nice","note":"À parcourir pour préparer un pique-nique avec les produits du marché.","source":"https://provence-alpes-cotedazur.com/que-faire/culture-et-patrimoine/lieux/cours-saleya-nice-fr-2957188/"},
+      {"category":"BEACH","name":"Parc de la Colline du Château","type":"Jardin et panorama","address":"Rue des Ponchettes, 06300 Nice","note":"Montez pour le point de vue sur la baie, la vieille ville et le port.","source":"https://www.explorenicecotedazur.com/culture/parc-de-la-colline-du-chateau/"}
+    ]
+  },
+  {
+    "handle": "ines", "wifiName": "Baitly-Demo-Citrons",
+    "welcome": "Bienvenue à Menton. Commencez par un café sur le balcon, puis descendez découvrir les halles et le front de mer.",
+    "arrival": "À partir de 15 h, franchissez le portail de la résidence fictive. Prenez l’escalier jusqu’au palier Citrons. Le boîtier est fixé au chambranle.",
+    "parking": "Si vous arrivez en train, poursuivez vers le centre à pied ou en taxi selon vos bagages. Le balcon ne dispose pas de place privée dans la démo.",
+    "departure": "Avant 11 h, repliez le store, rentrez les chaises et remettez la clé dans le boîtier.",
+    "rules": "Évitez de secouer le linge par-dessus le balcon. Pas de cigarette dans l’appartement. Gardez le palier libre.",
+    "tip": "Le petit étendoir se trouve dans le placard de l’entrée. Utilisez-le à l’intérieur si le vent se lève.",
+    "pois": [
+      {"category":"GROCERY","name":"Halles de Menton","type":"Marché couvert","address":"5 quai de Monléon, 06500 Menton","note":"Un arrêt pour le poisson, les légumes et les produits du marché.","source":"https://www.menton-riviera-merveilles.fr/offres/halles-de-menton-menton-fr-3834101/"},
+      {"category":"ATTRACTION","name":"Musée Jean Cocteau – Le Bastion","type":"Musée","address":"Le Bastion, 06500 Menton","note":"Une halte culturelle dans l’ancien fortin au bord de l’eau.","source":"https://pop.culture.gouv.fr/notice/museo/M0879"}
+    ]
+  },
+  {
+    "handle": "nassim", "wifiName": "Baitly-Demo-Marche",
+    "welcome": "Bienvenue dans le Vieil Antibes. Le studio est pensé pour un séjour à pied, entre le marché et les remparts.",
+    "arrival": "À partir de 15 h, entrez par le petit hall de l’immeuble fictif. La boîte du studio est derrière la porte d’entrée du hall, côté cour.",
+    "parking": "Les ruelles du centre se prêtent mieux à une arrivée à pied. Déposez les bagages en dehors des zones piétonnes avant de stationner.",
+    "departure": "Avant 11 h, éteignez la climatisation, videz la poubelle de cuisine et replacez la clé dans le boîtier.",
+    "rules": "Calme après 22 h. Laissez sécher les serviettes de plage sur l’étendoir intérieur. Fermez la fenêtre quand la climatisation tourne.",
+    "tip": "Un panier à provisions pliable est rangé à côté de la kitchenette.",
+    "pois": [
+      {"category":"GROCERY","name":"Marché provençal d’Antibes","type":"Halle alimentaire","address":"Cours Masséna, 06600 Antibes","note":"Faites le plein de produits provençaux sous la halle du Vieil Antibes.","source":"https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches"},
+      {"category":"ATTRACTION","name":"Musée Picasso","type":"Musée d’art","address":"Château Grimaldi, place Mariejol, 06600 Antibes","note":"Associez la visite du musée à une promenade le long des remparts.","source":"https://www.antibesjuanlespins.com/decouvrir/visiter-antibes-en/visiter-antibes-juan-les-pins-en-1-jour"}
+    ]
+  },
+  {
+    "handle": "elise", "wifiName": "Baitly-Demo-Pins",
+    "welcome": "Bienvenue à Cassis. Profitez de l’ombre des pins entre deux sorties au village ou à la mer.",
+    "arrival": "À partir de 15 h, passez le petit portillon de la maison fictive. Le boîtier à clé est sous l’auvent. Fermez le portillon derrière vous.",
+    "parking": "Une place de démonstration figure côté portillon. Dans le scénario, laissez le passage libre pour les autres véhicules.",
+    "departure": "Avant 11 h, repliez les chaises du jardin, vérifiez le portillon et laissez les clés dans le boîtier.",
+    "rules": "Pas de feu ni de barbecue sous les pins. Après la plage, retirez le sable à l’extérieur. Gardez le jardin calme après 22 h.",
+    "tip": "Le bac près de l’entrée est prévu pour les jouets et chaussures de plage.",
+    "pois": [
+      {"category":"GROCERY","name":"Marché provençal de Cassis","type":"Marché du village","address":"Place Baragnon, 13260 Cassis","note":"Faites vos provisions sur la place avant de descendre vers le port.","source":"https://www.ot-cassis.com/offres/marche-provencal-de-cassis-cassis-fr-5643059/"},
+      {"category":"BEACH","name":"Plage de la Grande Mer","type":"Plage","address":"Front de mer, 13260 Cassis","note":"Une plage au cœur du village pour une pause entre deux promenades.","source":"https://www.ot-cassis.com/offres/plage-la-grande-mer-cassis-fr-5732414/"}
+    ]
+  },
+  {
+    "handle": "malo", "wifiName": "Baitly-Demo-Cimes",
+    "welcome": "Bienvenue dans la Vésubie. Le refuge sert de point de départ pour le village et les sorties en montagne.",
+    "arrival": "À partir de 15 h, montez jusqu’au porche du refuge fictif. Le boîtier est protégé sous l’avancée, près de la porte en bois.",
+    "parking": "Dans le scénario, stationnez sur la zone devant le porche en laissant le chemin dégagé. En hiver, vérifiez les conditions d’accès avant le trajet.",
+    "departure": "Avant 11 h, laissez les tapis sécher, fermez les volets et replacez la clé dans le boîtier.",
+    "rules": "Déposez chaussures et matériel mouillés sur les tapis de l’entrée. Ne couvrez pas les radiateurs. Gardez le sas dégagé.",
+    "tip": "Le banc de l’entrée et son bac sont prévus pour ranger le matériel de randonnée.",
+    "pois": [
+      {"category":"ATTRACTION","name":"Parc Alpha","type":"Parc animalier","address":"Chalet d’accueil du Boréon, D89, 06450 Saint-Martin-Vésubie","note":"Préparez votre visite du parc animalier du Boréon.","source":"https://www.vesubia-mountain-park.fr/fr/a-voir/vesubia-mountain-park/item/visite-libre-au-parc-alpha"},
+      {"category":"ATTRACTION","name":"Vésubia Mountain Park","type":"Activités en intérieur","address":"Saint-Martin-Vésubie, 06450","note":"Une option pour une journée à l’abri quand le temps se couvre.","source":"https://www.explorenicecotedazur.com/explorer/villes-villages/haut-pays/saint-martin-vesubie/a-voir-et-a-faire/"}
+    ]
+  },
+  {
+    "handle": "salome", "wifiName": "Baitly-Demo-Verrerie",
+    "welcome": "Bienvenue à Grasse. Depuis le duplex, prenez le temps de découvrir le centre ancien et le travail des parfumeurs.",
+    "arrival": "À partir de 15 h, prenez l’escalier intérieur de l’immeuble fictif jusqu’au palier du duplex. Le boîtier est près du garde-corps.",
+    "parking": "Prévoyez un stationnement public, puis rejoignez l’entrée à pied. Une valise légère est plus pratique dans les escaliers.",
+    "departure": "Avant 11 h, fermez les fenêtres des deux niveaux et laissez la clé dans le boîtier.",
+    "rules": "Utilisez la rampe dans l’escalier du duplex et gardez les marches dégagées. Évitez les bougies et l’encens.",
+    "tip": "Les volets intérieurs permettent de garder le séjour frais pendant les heures les plus chaudes.",
+    "pois": [
+      {"category":"ATTRACTION","name":"Musée international de la Parfumerie","type":"Musée","address":"2 boulevard du Jeu de Ballon, 06130 Grasse","note":"Pour comprendre comment le parfum passe de la matière première au flacon.","source":"https://www.museesdegrasse.com/infos-pratiques"},
+      {"category":"SHOPPING","name":"Usine historique Fragonard","type":"Parfumerie et visite","address":"20 boulevard Fragonard, 06130 Grasse","note":"Une visite pour découvrir les outils et procédés des parfumeurs.","source":"https://usines-parfum.fragonard.com/usines/usine-historique/"}
+    ]
+  },
+  {
+    "handle": "romain", "wifiName": "Baitly-Demo-Lavoir",
+    "welcome": "Bienvenue à Vence. Découvrir la cité médiévale à pied est une bonne façon de commencer le séjour.",
+    "arrival": "À partir de 15 h, repérez le seuil en pierre de l’Escale fictive. Le boîtier de clés est dans la niche du côté droit.",
+    "parking": "Ne bloquez pas le passage devant le lavoir fictif. Laissez la voiture en stationnement public puis terminez à pied.",
+    "departure": "Avant 11 h, rangez la vaisselle, éteignez les lumières de la cour et remettez la clé dans son boîtier.",
+    "rules": "La cour est partagée. Laissez les accès libres et rentrez après 22 h pour discuter sans gêner le voisinage.",
+    "tip": "Rangez les chaussures de randonnée sur le plateau à l’entrée pour préserver les sols.",
+    "pois": [
+      {"category":"ATTRACTION","name":"Chapelle du Rosaire","type":"Chapelle de Matisse","address":"466 avenue Henri Matisse, 06140 Vence","note":"Une visite pour ses vitraux et le travail de Matisse.","source":"https://cotedazurfrance.fr/offres/chapelle-du-rosaire-vence-fr-3001811/"},
+      {"category":"ATTRACTION","name":"Musée de Vence","type":"Musée et expositions","address":"2 place du Frêne, 06140 Vence","note":"Pour découvrir le château de Villeneuve et sa programmation.","source":"https://vence.fr/musee-de-vence/"}
+    ]
+  },
+  {
+    "handle": "maya", "wifiName": "Baitly-Demo-Lavandes",
+    "welcome": "Bienvenue à Aix-en-Provence. Prenez le petit-déjeuner dans la cour avant de partir vers les marchés du centre.",
+    "arrival": "À partir de 15 h, ouvrez le portail de la cour fictive. Le boîtier est près de la porte du logement, derrière le banc.",
+    "parking": "Utilisez un parking public pour rejoindre le centre à pied. La cour est réservée aux piétons.",
+    "departure": "Avant 11 h, rentrez les coussins de la cour, laissez la table propre et replacez les clés dans le boîtier.",
+    "rules": "Ne déplacez pas les bacs de lavande. Laissez le portail fermé et gardez la cour calme le soir.",
+    "tip": "Le plateau près de la cafetière permet d’emporter facilement le petit-déjeuner dans la cour.",
+    "pois": [
+      {"category":"GROCERY","name":"Marché de la place Richelme","type":"Marché de producteurs","address":"Place Richelme, 13100 Aix-en-Provence","note":"Pour des fruits, des légumes et une pause dans le centre ancien.","source":"https://www.aixenprovencetourism.com/fr/fiche/place-richelme-7229249/"},
+      {"category":"ATTRACTION","name":"Hôtel de Caumont","type":"Centre d’art","address":"3 rue Joseph Cabassol, 13100 Aix-en-Provence","note":"Pour une exposition et la découverte d’un hôtel particulier aixois.","source":"https://www.aix.fr/incontournables/hotel-de-caumont"}
+    ]
+  },
+  {
+    "handle": "alex", "wifiName": "Baitly-Demo-Salins",
+    "welcome": "Bienvenue à Hyères. Le patio est un endroit pour faire une pause entre le littoral et les salins.",
+    "arrival": "À partir de 15 h, franchissez le petit portail du patio fictif. Le boîtier se trouve sur le mur du côté gauche.",
+    "parking": "Dans le scénario, utilisez la place devant la clôture et laissez libre l’accès au portail.",
+    "departure": "Avant 11 h, rentrez les coussins, vérifiez la porte du patio et déposez la clé dans le boîtier.",
+    "rules": "Rincez le matériel de plage dans le bac, puis laissez-le sécher dans le patio. Refermez le parasol si le vent monte.",
+    "tip": "Un tapis extérieur près de l’entrée permet de retirer le sable avant de rentrer.",
+    "pois": [
+      {"category":"BEACH","name":"Espace Nature des Vieux Salins","type":"Balade et observation","address":"Rue de Saint-Nicolas, 83400 Hyères","note":"Pour découvrir les oiseaux et les paysages des anciens salins.","source":"https://metropoletpm.fr/les-salins-dhyeres"},
+      {"category":"BEACH","name":"Parc Olbius Riquier","type":"Jardin public","address":"Avenue Ambroise Thomas, 83400 Hyères","note":"Une promenade entre l’étang et les arbres du jardin botanique.","source":"https://hyeres.fr/parcs-et-jardins/"}
+    ]
+  },
+  {
+    "handle": "jeanne", "wifiName": "Baitly-Demo-Arches",
+    "welcome": "Bienvenue à Arles. Depuis le loft, partez explorer les ruelles, le marché et les monuments romains.",
+    "arrival": "À partir de 15 h, traversez la première arche de la cour fictive. Le boîtier de clés est à côté de la porte du loft.",
+    "parking": "Laissez votre voiture sur une place publique. Gardez l’accès sous les arches libre pour le voisinage.",
+    "departure": "Avant 11 h, fermez les fenêtres du loft, triez vos emballages et replacez la clé dans le boîtier.",
+    "rules": "Parlez doucement dans la cour, où les voix résonnent. Laissez les arches dégagées et fermez la porte sur rue.",
+    "tip": "Le panier dans le placard de l’entrée est prévu pour les courses au marché.",
+    "pois": [
+      {"category":"GROCERY","name":"Marché provençal d’Arles","type":"Marché de produits locaux","address":"Boulevard des Lices, 13200 Arles","note":"Pour les produits de Provence et de Camargue.","source":"https://www.arlestourisme.com/fr/faire-le-march%C3%A9-a-arles-en-camargue.html"},
+      {"category":"ATTRACTION","name":"Arènes d’Arles","type":"Amphithéâtre romain","address":"1 rond-point des Arènes, 13200 Arles","note":"Une visite pour comprendre l’organisation de l’antique amphithéâtre.","source":"https://www.marseille-tourisme.com/decouvrez-marseille/autour-de-marseille/visiter-arles/"}
+    ]
+  },
+  {
+    "handle": "gabriel", "wifiName": "Baitly-Demo-Belvedere",
+    "welcome": "Bienvenue à Èze. La chambre est une halte pour profiter des ruelles du village et du panorama sur la Méditerranée.",
+    "arrival": "À partir de 15 h, rejoignez à pied le palier de la chambre fictive. Le boîtier de clés est fixé à la rambarde, près de l’entrée.",
+    "parking": "Stationnez en bas du village et prévoyez un sac facile à porter dans les ruelles et les marches.",
+    "departure": "Avant 11 h, fermez les volets, vérifiez les prises près du lit et remettez la clé dans le boîtier.",
+    "rules": "Laissez le palier partagé libre. Fermez les volets en cas de vent fort. La chambre est non-fumeur.",
+    "tip": "Le banc d’entrée peut servir à poser les sacs avant de monter les marches.",
+    "pois": [
+      {"category":"BEACH","name":"Jardin exotique d’Èze","type":"Jardin et belvédère","address":"Rue du Château, 06360 Èze","note":"Terminez la montée du village par le jardin et son panorama.","source":"https://randoxygene.departement06.fr/annuaire-general/jardin-exotique-eze"},
+      {"category":"SHOPPING","name":"Usine-musée Galimard","type":"Parfumerie et atelier","address":"Place Charles de Gaulle, 06360 Èze","note":"Pour découvrir la création et la fabrication des parfums.","source":"https://www.galimard.com/visite-guidee-eze"}
+    ]
+  }
+]
