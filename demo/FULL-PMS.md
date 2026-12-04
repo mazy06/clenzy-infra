@@ -12,6 +12,8 @@ Les logements fictifs sont repérés par des coordonnées indicatives dans leurs
 
 Cinq anomalies terrain illustrées apparaissent dans la vue Anomalies. Les descriptions précisent le constat et le suivi envisagé. Chaque fiche porte une catégorie, une gravité, un statut et un coût estimé. Les photos fictives de `demo/issue-photos/` proviennent d’ImageGen. Le PMS les stocke comme pièces jointes de signalement et les sert par son API authentifiée.
 
+L’écran Objets connectés contient 180 appareils fictifs dans 78 pièces des 12 logements. Le jeu couvre les serrures, les thermostats, les capteurs de bruit, de température et d’humidité, d’ouverture, de mouvement et de fumée. Les lectures, niveaux de batterie et états de connexion sont simulés en base.
+
 Le catalogue des prestataires contient 50 fiches fictives réparties dans 10 communes. Chaque fiche a un portrait, une zone d’intervention, deux offres tarifées et un emploi du temps hebdomadaire. Cinq fiches utilisent un rayon, quarante et une couvrent une ou plusieurs communes et quatre couvrent deux arrondissements de Marseille. Les offres utilisent le référentiel du PMS et les fiches sont rattachées au catalogue interne de l’organisation de démonstration.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
