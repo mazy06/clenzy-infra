@@ -272,10 +272,13 @@ services:
     command:
       - sh
       - -ec
-      - psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/link-travelers.sql
+      - |
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/link-travelers.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/winter-planning.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
+      - ./winter-planning.sql:/demo/winter-planning.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully
