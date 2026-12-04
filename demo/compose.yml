@@ -19,7 +19,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./media:/srv/demo-media:ro
-    networks: [ingress, private]
+    networks: [ingress, private, egress]
 
   tunnel:
     mem_limit: 128m
@@ -232,11 +232,13 @@ services:
       - |
         psql -X -v ON_ERROR_STOP=1 -f /demo/seed.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/catalog.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/property-coordinates.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/home-photos.sql
     volumes:
       - ./seed.sql:/demo/seed.sql:ro
       - ./demo-permissions.sql:/demo/demo-permissions.sql:ro
       - ./catalog.sql:/demo/catalog.sql:ro
+      - ./property-coordinates.sql:/demo/property-coordinates.sql:ro
       - ./home-photos.sql:/demo/home-photos.sql:ro
       - ./catalog.json:/demo/catalog.json:ro
     depends_on:

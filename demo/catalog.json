@@ -16,7 +16,9 @@
     "photos": [
       "atelier-des-docks-couverture",
       "atelier-des-docks-interieur"
-    ]
+    ],
+    "latitude": 43.3057,
+    "longitude": 5.3663
   },
   {
     "name": "Terrasse du Port",
@@ -35,7 +37,9 @@
     "photos": [
       "terrasse-du-port-couverture",
       "terrasse-du-port-interieur"
-    ]
+    ],
+    "latitude": 43.6973,
+    "longitude": 7.2858
   },
   {
     "name": "Le Balcon des Citrons",
@@ -54,7 +58,9 @@
     "photos": [
       "balcon-des-citrons-couverture",
       "balcon-des-citrons-interieur"
-    ]
+    ],
+    "latitude": 43.778,
+    "longitude": 7.5052
   },
   {
     "name": "Studio du Marché",
@@ -73,7 +79,9 @@
     "photos": [
       "studio-du-marche-couverture",
       "studio-du-marche-interieur"
-    ]
+    ],
+    "latitude": 43.5812,
+    "longitude": 7.1275
   },
   {
     "name": "Maison des Pins",
@@ -92,7 +100,9 @@
     "photos": [
       "maison-des-pins-couverture",
       "maison-des-pins-interieur"
-    ]
+    ],
+    "latitude": 43.2151,
+    "longitude": 5.5378
   },
   {
     "name": "Refuge des Cimes",
@@ -111,7 +121,9 @@
     "photos": [
       "refuge-des-cimes-couverture",
       "refuge-des-cimes-interieur"
-    ]
+    ],
+    "latitude": 44.0689,
+    "longitude": 7.2563
   },
   {
     "name": "Duplex de la Verrerie",
@@ -130,7 +142,9 @@
     "photos": [
       "duplex-de-la-verrerie-couverture",
       "duplex-de-la-verrerie-interieur"
-    ]
+    ],
+    "latitude": 43.6585,
+    "longitude": 6.9248
   },
   {
     "name": "L’Escale du Lavoir",
@@ -149,7 +163,9 @@
     "photos": [
       "escale-du-lavoir-couverture",
       "escale-du-lavoir-interieur"
-    ]
+    ],
+    "latitude": 43.7226,
+    "longitude": 7.1136
   },
   {
     "name": "Cour des Lavandes",
@@ -168,7 +184,9 @@
     "photos": [
       "cour-des-lavandes-couverture",
       "cour-des-lavandes-interieur"
-    ]
+    ],
+    "latitude": 43.5299,
+    "longitude": 5.4473
   },
   {
     "name": "Le Patio des Salins",
@@ -187,7 +205,9 @@
     "photos": [
       "patio-des-salins-couverture",
       "patio-des-salins-interieur"
-    ]
+    ],
+    "latitude": 43.1205,
+    "longitude": 6.1311
   },
   {
     "name": "Les Deux Arches",
@@ -206,7 +226,9 @@
     "photos": [
       "les-deux-arches-couverture",
       "les-deux-arches-interieur"
-    ]
+    ],
+    "latitude": 43.6776,
+    "longitude": 4.6279
   },
   {
     "name": "La Chambre du Belvédère",
@@ -225,6 +247,8 @@
     "photos": [
       "chambre-du-belvedere-couverture",
       "chambre-du-belvedere-interieur"
-    ]
+    ],
+    "latitude": 43.728,
+    "longitude": 7.3614
   }
 ]

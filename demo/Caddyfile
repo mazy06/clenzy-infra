@@ -16,6 +16,29 @@ http://{$DEMO_APP_HOST}:8080 {
 		file_server
 	}
 
+	@mapAssets {
+		method GET HEAD
+		path /maps/baitly.pmtiles /maps/world.pmtiles /maps/terrain.pmtiles /maps/assets/*
+	}
+	handle @mapAssets {
+		# PMTiles needs Range responses. Send anonymous requests to Baitly's public bucket.
+		rewrite * {http.request.uri.path}?
+		reverse_proxy https://baitly-cartes.s3.gra.io.cloud.ovh.net {
+			header_up Host baitly-cartes.s3.gra.io.cloud.ovh.net
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Origin
+			header_up -Referer
+			header_up -X-Forwarded-*
+			header_up -X-Real-IP
+			header_up -CF-*
+			header_down -Set-Cookie
+		}
+	}
+	handle /maps/* {
+		respond 404
+	}
+
 	handle /demo/status {
 		header Access-Control-Allow-Origin {$DEMO_PORTFOLIO_ORIGIN}
 		header Cache-Control "no-store"

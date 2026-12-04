@@ -1,12 +1,14 @@
 # Démonstration du PMS Baitly dans le portfolio
 
-Cette cible embarque le client et le serveur Baitly complets avec le rôle habituel d’un hôte. Elle utilise des images Baitly, PostgreSQL, Keycloak, Redis, Kafka et Gotenberg dédiés. Elle ne se connecte à aucun réseau Docker de `app.clenzy.fr`. Les services métier n’ont pas de route réseau sortante. Le navigateur accède au proxy, et seul le connecteur Cloudflare a une sortie Internet en mode public.
+Cette cible embarque le client et le serveur Baitly complets avec le rôle habituel d’un hôte. Elle utilise des images Baitly, PostgreSQL, Keycloak, Redis, Kafka et Gotenberg dédiés. Elle ne se connecte à aucun réseau Docker de `app.clenzy.fr`. Les services métier n’ont pas de route réseau sortante. La passerelle relaie les lectures de `/maps/` vers le stockage cartographique public de Baitly. Le connecteur Cloudflare utilise également le réseau sortant en mode public.
 
 L’environnement contient douze logements avec descriptions et photos, trente-six séjours, les jours bloqués correspondants, treize interventions, douze demandes de prestation visibles dans le planning hôte, des tarifs saisonniers, des avis voyageurs, une équipe, une facture brouillon, un modèle d’e-mail et une règle d’automatisation désactivée. Le compte de démonstration et les douze fiches voyageurs sont créés via l’API native afin de conserver le chiffrement habituel. Les scripts SQL exigent le marqueur de la base isolée. Les dates initiales s’appuient sur le jour du peuplement. Les volumes métier sont temporaires. Cette démo partage les données fictives entre visiteurs de sa propre instance.
 
 Le peuplement ajoute des séjours d’hiver du 15 novembre au 7 janvier inclus. Il vise entre dix et douze logements réservés sur douze par nuit, en fonction du jour de la semaine et des fêtes. Il conserve les séjours existants et respecte les indisponibilités du calendrier. Les séjours fictifs se répartissent entre Direct, Airbnb, Booking.com, Agoda, Expedia et Vrbo. Les séjours attribués aux plateformes affichent le mode d’encaissement correspondant à leur canal.
 
 Chaque logement a une couverture et une seconde photographie réelle, avec des visuels différents d’une fiche à l’autre. Les photos illustrent les annonces fictives. Les sources et la licence figurent dans [les crédits des médias](media/CREDITS.md). Les portraits de `demo/media/guests/` ont été générés avec ImageGen à partir d’une planche de douze adultes fictifs photographiés en lumière naturelle, puis exportés en WebP. Caddy sert les médias depuis la même origine que le PMS.
+
+Les logements fictifs sont repérés par des coordonnées indicatives dans leurs communes. Les tuiles, le relief et les ressources de style sont servis depuis la même origine que le PMS. La lecture des archives PMTiles utilise des requêtes HTTP par plage.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
 
