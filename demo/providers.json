@@ -1,0 +1,880 @@
+{
+  "trades": {
+    "menage": {
+      "headline": "Ménage et remise en état",
+      "bio": "Rotations de locations meublées avec contrôle de sortie et compte rendu pour l’hôte.",
+      "opens": "08:00",
+      "closes": "16:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "cleaning-turnover",
+          "label": "Ménage de rotation",
+          "description": "Nettoyage des pièces, remise en place du linge fourni et relevé des anomalies. Base pour un logement jusqu’à 55 m².",
+          "pricing": "FLAT",
+          "amount": 65,
+          "unit": null,
+          "duration": 120
+        },
+        {
+          "code": "cleaning-deep",
+          "label": "Grand ménage",
+          "description": "Dégraissage de la cuisine, détartrage des sanitaires et nettoyage des surfaces difficiles d’accès.",
+          "pricing": "HOURLY",
+          "amount": 36,
+          "unit": null,
+          "duration": 120
+        }
+      ]
+    },
+    "linge": {
+      "headline": "Blanchisserie et collecte",
+      "bio": "Entretien du linge de location et tournées de collecte sur rendez-vous.",
+      "opens": "07:30",
+      "closes": "15:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "laundry-bed-linen",
+          "label": "Lavage du linge de lit",
+          "description": "Lavage, séchage et pliage des draps et des housses. Les pièces sont regroupées par logement.",
+          "pricing": "PER_UNIT",
+          "amount": 9,
+          "unit": "kg",
+          "duration": null
+        },
+        {
+          "code": "laundry-pickup",
+          "label": "Collecte et retour du linge",
+          "description": "Passage à l’adresse convenue, enlèvement en sacs séparés et restitution pendant la tournée suivante.",
+          "pricing": "FLAT",
+          "amount": 16,
+          "unit": null,
+          "duration": 30
+        }
+      ]
+    },
+    "accueil": {
+      "headline": "Accueil voyageurs et clés",
+      "bio": "Accueil sur place, prise en main du logement et organisation des remises de clés tardives.",
+      "opens": "14:00",
+      "closes": "21:30",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "keys-checkin",
+          "label": "Accueil et remise des clés",
+          "description": "Présentation du logement et de ses équipements, vérification du nombre de clés et compte rendu d’arrivée.",
+          "pricing": "FLAT",
+          "amount": 33,
+          "unit": null,
+          "duration": 30
+        },
+        {
+          "code": "keys-emergency-handover",
+          "label": "Remise de clés urgente",
+          "description": "Déplacement pour remettre un double disponible auprès de l’hôte, selon les horaires de permanence.",
+          "pricing": "FLAT",
+          "amount": 58,
+          "unit": null,
+          "duration": 45
+        }
+      ]
+    },
+    "conciergerie": {
+      "headline": "Assistance voyageurs",
+      "bio": "Suivi de séjour en français avec coordination des demandes de l’hôte et des voyageurs.",
+      "opens": "09:00",
+      "closes": "19:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "concierge-guest-support",
+          "label": "Assistance pendant le séjour",
+          "description": "Prise en charge des demandes courantes et transmission des incidents urgents à l’hôte.",
+          "pricing": "FLAT",
+          "amount": 39,
+          "unit": null,
+          "duration": null
+        },
+        {
+          "code": "concierge-online-checkin",
+          "label": "Préparation de l’arrivée à distance",
+          "description": "Envoi des consignes, collecte de l’heure d’arrivée et vérification de l’accès avec le voyageur.",
+          "pricing": "FLAT",
+          "amount": 24,
+          "unit": null,
+          "duration": null
+        }
+      ]
+    },
+    "plomberie": {
+      "headline": "Plomberie et entretien sanitaire",
+      "bio": "Interventions de premier niveau sur les équipements sanitaires des locations meublées.",
+      "opens": "08:00",
+      "closes": "17:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "offers": [
+        {
+          "code": "maintenance-plumbing",
+          "label": "Diagnostic de fuite",
+          "description": "Recherche de l’origine d’une fuite accessible et remise en service si la réparation est simple. Pièces sur devis.",
+          "pricing": "FLAT",
+          "amount": 82,
+          "unit": null,
+          "duration": 60
+        },
+        {
+          "code": "maintenance-descaling",
+          "label": "Détartrage des sanitaires",
+          "description": "Détartrage du mousseur, de la douche et des éléments accessibles, puis vérification du débit.",
+          "pricing": "FLAT",
+          "amount": 69,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    },
+    "electricite": {
+      "headline": "Électricité et petits dépannages",
+      "bio": "Diagnostic des pannes simples, entretien et remplacement d’équipements accessibles dans le logement.",
+      "opens": "08:30",
+      "closes": "18:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "offers": [
+        {
+          "code": "maintenance-electrical",
+          "label": "Diagnostic électrique sur place",
+          "description": "Recherche de panne sur un circuit ou un appareil, contrôle visuel et compte rendu. Matériel sur devis.",
+          "pricing": "HOURLY",
+          "amount": 65,
+          "unit": null,
+          "duration": 60
+        },
+        {
+          "code": "maintenance-preventive",
+          "label": "Visite de maintenance préventive",
+          "description": "Contrôle des éléments accessibles et relevé des travaux à planifier avant la haute saison.",
+          "pricing": "FLAT",
+          "amount": 95,
+          "unit": null,
+          "duration": 75
+        }
+      ]
+    },
+    "serrure": {
+      "headline": "Serrurerie et accès",
+      "bio": "Dépannage de portes et entretien des systèmes de verrouillage des logements.",
+      "opens": "08:00",
+      "closes": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "locksmith-lockout",
+          "label": "Ouverture de porte claquée",
+          "description": "Intervention sur une porte claquée après validation de l’accès par l’hôte. Remplacement éventuel sur devis.",
+          "pricing": "FLAT",
+          "amount": 95,
+          "unit": null,
+          "duration": 45
+        },
+        {
+          "code": "locksmith-cylinder",
+          "label": "Remplacement d’un cylindre",
+          "description": "Dépose du cylindre, pose et essai des clés. Le prix de la pièce est confirmé avec l’hôte.",
+          "pricing": "FLAT",
+          "amount": 105,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    },
+    "jardin": {
+      "headline": "Entretien des jardins et terrasses",
+      "bio": "Entretien des extérieurs de locations avec un passage ponctuel ou une tournée récurrente.",
+      "opens": "07:30",
+      "closes": "16:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "exterior-garden",
+          "label": "Passage d’entretien du jardin",
+          "description": "Désherbage léger, coupe des bordures, ramassage des déchets verts et contrôle de l’arrosage.",
+          "pricing": "HOURLY",
+          "amount": 42,
+          "unit": null,
+          "duration": 90
+        },
+        {
+          "code": "exterior-terrace",
+          "label": "Nettoyage de terrasse",
+          "description": "Balayage et nettoyage adapté au revêtement, puis rangement du mobilier extérieur.",
+          "pricing": "PER_SQM",
+          "amount": 5,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    },
+    "piscine": {
+      "headline": "Entretien piscine et spa",
+      "bio": "Suivi de bassin et contrôle des paramètres de l’eau pour les locations saisonnières.",
+      "opens": "08:00",
+      "closes": "16:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "pool-weekly",
+          "label": "Entretien hebdomadaire du bassin",
+          "description": "Nettoyage de la ligne d’eau, passage d’épuisette, contrôle de la filtration et mesures de l’eau.",
+          "pricing": "FLAT",
+          "amount": 60,
+          "unit": null,
+          "duration": 60
+        },
+        {
+          "code": "pool-opening",
+          "label": "Mise en route de printemps",
+          "description": "Retrait de la couverture, inspection du système de filtration et préparation du bassin pour la saison.",
+          "pricing": "FLAT",
+          "amount": 145,
+          "unit": null,
+          "duration": 120
+        }
+      ]
+    },
+    "nuisibles": {
+      "headline": "Inspection et prévention des nuisibles",
+      "bio": "Contrôle ciblé des logements de location et préconisations écrites après intervention.",
+      "opens": "09:00",
+      "closes": "17:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "offers": [
+        {
+          "code": "pest-inspection",
+          "label": "Inspection initiale",
+          "description": "Inspection des zones signalées et des points d’entrée, avec rapport et options de traitement.",
+          "pricing": "FLAT",
+          "amount": 78,
+          "unit": null,
+          "duration": 60
+        },
+        {
+          "code": "pest-prevention",
+          "label": "Visite de prévention",
+          "description": "Contrôle des accès, recherche d’indices et conseils de prévention adaptés au bâtiment.",
+          "pricing": "FLAT",
+          "amount": 92,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    },
+    "travaux": {
+      "headline": "Petits travaux et finitions",
+      "bio": "Remise en état de logements meublés entre deux séjours ou avant mise en location.",
+      "opens": "08:00",
+      "closes": "17:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "offers": [
+        {
+          "code": "renovation-painting",
+          "label": "Retouches de peinture",
+          "description": "Protection des surfaces, préparation des défauts localisés et retouches. Peinture à valider avec l’hôte.",
+          "pricing": "PER_SQM",
+          "amount": 22,
+          "unit": null,
+          "duration": 120
+        },
+        {
+          "code": "maintenance-furniture-assembly",
+          "label": "Montage de mobilier",
+          "description": "Assemblage sur place, réglage des éléments mobiles et évacuation des cartons vers le tri du bâtiment.",
+          "pricing": "HOURLY",
+          "amount": 48,
+          "unit": null,
+          "duration": 90
+        }
+      ]
+    },
+    "photo": {
+      "headline": "Photographie immobilière",
+      "bio": "Reportages de location en lumière naturelle et livraison d’images prêtes à publier.",
+      "opens": "09:00",
+      "closes": "18:00",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "photo-listing",
+          "label": "Reportage photo d’annonce",
+          "description": "Prise de vue des pièces principales et des extérieurs, avec 20 photos corrigées et livrées en haute définition.",
+          "pricing": "FLAT",
+          "amount": 155,
+          "unit": null,
+          "duration": 90
+        },
+        {
+          "code": "photo-video",
+          "label": "Vidéo courte de visite",
+          "description": "Tournage et montage d’une visite de 45 à 75 secondes. Livraison en formats horizontal et vertical.",
+          "pricing": "FLAT",
+          "amount": 235,
+          "unit": null,
+          "duration": 120
+        }
+      ]
+    },
+    "chauffeur": {
+      "headline": "Transferts voyageurs",
+      "bio": "Transferts réservés à l’avance avec suivi de l’arrivée et aide au chargement des bagages.",
+      "opens": "06:00",
+      "closes": "22:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "driver-airport",
+          "label": "Transfert aéroport",
+          "description": "Accueil au point de rendez-vous, suivi du vol et trajet direct pour trois passagers avec bagages.",
+          "pricing": "PER_UNIT",
+          "amount": 68,
+          "unit": "trajet",
+          "duration": 45
+        },
+        {
+          "code": "driver-station",
+          "label": "Transfert gare",
+          "description": "Prise en charge à la gare et trajet direct jusqu’au logement. Supplément éventuel annoncé avant départ.",
+          "pricing": "PER_UNIT",
+          "amount": 42,
+          "unit": "trajet",
+          "duration": 35
+        }
+      ]
+    },
+    "cuisine": {
+      "headline": "Chef à domicile et petit-déjeuner",
+      "bio": "Prestations culinaires sur commande dans les logements équipés pour recevoir.",
+      "opens": "07:00",
+      "closes": "21:00",
+      "days": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "culinary-breakfast",
+          "label": "Petit-déjeuner livré",
+          "description": "Pain et viennoiseries, boisson et fruits de saison. Les régimes alimentaires sont confirmés à la commande.",
+          "pricing": "PER_UNIT",
+          "amount": 23,
+          "unit": "personne",
+          "duration": null
+        },
+        {
+          "code": "culinary-private-chef",
+          "label": "Dîner préparé sur place",
+          "description": "Menu de saison en trois temps, préparation dans la cuisine du logement et rangement après le service.",
+          "pricing": "PER_UNIT",
+          "amount": 83,
+          "unit": "personne",
+          "duration": 180
+        }
+      ]
+    },
+    "guide": {
+      "headline": "Visites et randonnées guidées",
+      "bio": "Sorties en petits groupes avec proposition d’itinéraire adaptée au niveau des voyageurs.",
+      "opens": "08:00",
+      "closes": "17:00",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "guide-city",
+          "label": "Visite à pied en petit groupe",
+          "description": "Balade thématique de deux heures, avec points de rendez-vous et conseils pratiques transmis à l’avance.",
+          "pricing": "FLAT",
+          "amount": 105,
+          "unit": null,
+          "duration": 120
+        },
+        {
+          "code": "guide-hiking",
+          "label": "Randonnée guidée à la demi-journée",
+          "description": "Itinéraire et équipement conseillés selon le terrain, la météo et le niveau du groupe.",
+          "pricing": "FLAT",
+          "amount": 185,
+          "unit": null,
+          "duration": 210
+        }
+      ]
+    },
+    "bien-etre": {
+      "headline": "Bien-être à domicile",
+      "bio": "Séances individuelles et ateliers en petit groupe, sur rendez-vous et selon l’espace disponible.",
+      "opens": "10:00",
+      "closes": "19:00",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "offers": [
+        {
+          "code": "wellness-massage",
+          "label": "Massage bien-être",
+          "description": "Séance de détente d’une heure avec matériel apporté sur place. Prévoir une pièce calme et dégagée.",
+          "pricing": "FLAT",
+          "amount": 82,
+          "unit": null,
+          "duration": 60
+        },
+        {
+          "code": "wellness-yoga",
+          "label": "Séance guidée de yoga",
+          "description": "Séance adaptée au niveau du groupe, avec respiration, mobilité et retour au calme.",
+          "pricing": "FLAT",
+          "amount": 68,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    },
+    "animaux": {
+      "headline": "Garde et promenade d’animaux",
+      "bio": "Services sur rendez-vous pour les voyageurs séjournant avec un animal.",
+      "opens": "07:00",
+      "closes": "19:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "offers": [
+        {
+          "code": "pet-walking",
+          "label": "Promenade individuelle",
+          "description": "Sortie de 45 minutes sur un parcours adapté, avec confirmation à la fin de la promenade.",
+          "pricing": "FLAT",
+          "amount": 24,
+          "unit": null,
+          "duration": 45
+        },
+        {
+          "code": "pet-sitting",
+          "label": "Visite de garde au logement",
+          "description": "Passage pour repas, eau, sortie courte ou jeux. Les consignes sont validées avec le propriétaire de l’animal.",
+          "pricing": "FLAT",
+          "amount": 32,
+          "unit": null,
+          "duration": 60
+        }
+      ]
+    }
+  },
+  "providers": [
+    {
+      "key": "01",
+      "name": "Les Balais des Docks",
+      "trade": "menage",
+      "city": "Marseille"
+    },
+    {
+      "key": "02",
+      "name": "Clé du Panier",
+      "trade": "accueil",
+      "city": "Marseille"
+    },
+    {
+      "key": "03",
+      "name": "Atelier Watt du Sud",
+      "trade": "electricite",
+      "city": "Marseille"
+    },
+    {
+      "key": "04",
+      "name": "Studio Traverse Bleue",
+      "trade": "photo",
+      "city": "Marseille"
+    },
+    {
+      "key": "05",
+      "name": "La Table de la Joliette",
+      "trade": "cuisine",
+      "city": "Marseille"
+    },
+    {
+      "key": "06",
+      "name": "Linge du Port",
+      "trade": "linge",
+      "city": "Nice"
+    },
+    {
+      "key": "07",
+      "name": "Accueil des Orangers",
+      "trade": "conciergerie",
+      "city": "Nice"
+    },
+    {
+      "key": "08",
+      "name": "Serrures du Cap",
+      "trade": "serrure",
+      "city": "Nice"
+    },
+    {
+      "key": "09",
+      "name": "Épure Côte d’Azur",
+      "trade": "bien-etre",
+      "city": "Nice"
+    },
+    {
+      "key": "10",
+      "name": "Routes du Rivage",
+      "trade": "chauffeur",
+      "city": "Nice"
+    },
+    {
+      "key": "11",
+      "name": "Passage du Safranier",
+      "trade": "accueil",
+      "city": "Antibes"
+    },
+    {
+      "key": "12",
+      "name": "Bassin des Remparts",
+      "trade": "piscine",
+      "city": "Antibes"
+    },
+    {
+      "key": "13",
+      "name": "Eau Claire du Fort",
+      "trade": "plomberie",
+      "city": "Antibes"
+    },
+    {
+      "key": "14",
+      "name": "La Promenade des Pattes",
+      "trade": "animaux",
+      "city": "Antibes"
+    },
+    {
+      "key": "15",
+      "name": "Cadre d’Antipolis",
+      "trade": "photo",
+      "city": "Antibes"
+    },
+    {
+      "key": "16",
+      "name": "Maison Agrume Services",
+      "trade": "menage",
+      "city": "Menton"
+    },
+    {
+      "key": "17",
+      "name": "Le Fil des Citrons",
+      "trade": "linge",
+      "city": "Menton"
+    },
+    {
+      "key": "18",
+      "name": "Jardin des Restanques",
+      "trade": "jardin",
+      "city": "Menton"
+    },
+    {
+      "key": "19",
+      "name": "Atelier Murmure",
+      "trade": "travaux",
+      "city": "Menton"
+    },
+    {
+      "key": "20",
+      "name": "Sentiers du Citronnier",
+      "trade": "guide",
+      "city": "Menton"
+    },
+    {
+      "key": "21",
+      "name": "Escale des Roches",
+      "trade": "conciergerie",
+      "city": "Cassis"
+    },
+    {
+      "key": "22",
+      "name": "Calanque Plomberie",
+      "trade": "plomberie",
+      "city": "Cassis"
+    },
+    {
+      "key": "23",
+      "name": "Terrasses du Pin Blanc",
+      "trade": "jardin",
+      "city": "Cassis"
+    },
+    {
+      "key": "24",
+      "name": "Lumière du Cap Canaille",
+      "trade": "photo",
+      "city": "Cassis"
+    },
+    {
+      "key": "25",
+      "name": "Circuit du Bestouan",
+      "trade": "guide",
+      "city": "Cassis"
+    },
+    {
+      "key": "26",
+      "name": "Coton de la Bastide",
+      "trade": "linge",
+      "city": "Grasse"
+    },
+    {
+      "key": "27",
+      "name": "Courant des Parfums",
+      "trade": "electricite",
+      "city": "Grasse"
+    },
+    {
+      "key": "28",
+      "name": "Bassin des Oliviers",
+      "trade": "piscine",
+      "city": "Grasse"
+    },
+    {
+      "key": "29",
+      "name": "Atelier des Mimosas",
+      "trade": "travaux",
+      "city": "Grasse"
+    },
+    {
+      "key": "30",
+      "name": "Papilles du Vallon",
+      "trade": "cuisine",
+      "city": "Grasse"
+    },
+    {
+      "key": "31",
+      "name": "Reflets du Baou",
+      "trade": "menage",
+      "city": "Vence"
+    },
+    {
+      "key": "32",
+      "name": "Clefs des Remparts",
+      "trade": "serrure",
+      "city": "Vence"
+    },
+    {
+      "key": "33",
+      "name": "Vigie des Bastides",
+      "trade": "nuisibles",
+      "city": "Vence"
+    },
+    {
+      "key": "34",
+      "name": "Jardin du Collet",
+      "trade": "jardin",
+      "city": "Vence"
+    },
+    {
+      "key": "35",
+      "name": "Studio Calme des Baous",
+      "trade": "bien-etre",
+      "city": "Vence"
+    },
+    {
+      "key": "36",
+      "name": "Conciergerie du Passage",
+      "trade": "conciergerie",
+      "city": "Aix-en-Provence"
+    },
+    {
+      "key": "37",
+      "name": "Atelier Eau des Fontaines",
+      "trade": "plomberie",
+      "city": "Aix-en-Provence"
+    },
+    {
+      "key": "38",
+      "name": "Courant du Tholonet",
+      "trade": "electricite",
+      "city": "Aix-en-Provence"
+    },
+    {
+      "key": "39",
+      "name": "Service Bastide Sereine",
+      "trade": "nuisibles",
+      "city": "Aix-en-Provence"
+    },
+    {
+      "key": "40",
+      "name": "Transferts de la Sainte-Victoire",
+      "trade": "chauffeur",
+      "city": "Aix-en-Provence"
+    },
+    {
+      "key": "41",
+      "name": "Clé des Îles d’Or",
+      "trade": "accueil",
+      "city": "Hyères"
+    },
+    {
+      "key": "42",
+      "name": "Serrure des Salins",
+      "trade": "serrure",
+      "city": "Hyères"
+    },
+    {
+      "key": "43",
+      "name": "Bassin des Palmiers",
+      "trade": "piscine",
+      "city": "Hyères"
+    },
+    {
+      "key": "44",
+      "name": "Escales de la Presqu’île",
+      "trade": "chauffeur",
+      "city": "Hyères"
+    },
+    {
+      "key": "45",
+      "name": "Pattes du Littoral",
+      "trade": "animaux",
+      "city": "Hyères"
+    },
+    {
+      "key": "46",
+      "name": "Maison Camargue Propre",
+      "trade": "menage",
+      "city": "Arles"
+    },
+    {
+      "key": "47",
+      "name": "Vigie du Rhône",
+      "trade": "nuisibles",
+      "city": "Arles"
+    },
+    {
+      "key": "48",
+      "name": "Les Finitions de Trinquetaille",
+      "trade": "travaux",
+      "city": "Arles"
+    },
+    {
+      "key": "49",
+      "name": "Menus des Alpilles",
+      "trade": "cuisine",
+      "city": "Arles"
+    },
+    {
+      "key": "50",
+      "name": "À Pied dans les Arènes",
+      "trade": "guide",
+      "city": "Arles"
+    }
+  ]
+}

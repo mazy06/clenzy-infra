@@ -280,11 +280,14 @@ services:
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/link-travelers.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/winter-planning.sql
         psql -X -f /demo/reservation-channels.sql
+        psql -X -v "providers=$$(cat /demo/providers.json)" -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/providers.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
       - ./winter-planning.sql:/demo/winter-planning.sql:ro
       - ./reservation-channels.sql:/demo/reservation-channels.sql:ro
+      - ./providers.json:/demo/providers.json:ro
+      - ./providers.sql:/demo/providers.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully

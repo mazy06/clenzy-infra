@@ -16,3 +16,5 @@ Photographies d’illustration issues de Pexels. Les annonces, noms et adresses 
 | Patio des salins | [Photo 41067838](https://www.pexels.com/photo/41067838/) | [Photo 6890403](https://www.pexels.com/photo/6890403/) |
 | Les deux arches | [Photo 38841199](https://www.pexels.com/photo/38841199/) | [Photo 28853362](https://www.pexels.com/photo/28853362/) |
 | Chambre du belvedere | [Photo 7524883](https://www.pexels.com/photo/7524883/) | [Photo 34733608](https://www.pexels.com/photo/34733608/) |
+
+Les 50 portraits de `providers/` ont été générés avec ImageGen. Ils illustrent des prestataires fictifs.
