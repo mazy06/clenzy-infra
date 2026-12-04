@@ -67,11 +67,6 @@ BEGIN
   CROSS JOIN LATERAL generate_series(r.check_in, r.check_out - 1, interval '1 day') day
   WHERE r.organization_id = org_id;
 
-  INSERT INTO rate_plans (organization_id, property_id, name, type, priority, nightly_price, start_date, end_date)
-  SELECT org_id, id, 'Tarif haute saison fictif', 'SEASONAL', 10, nightly_price + 25,
-         CURRENT_DATE + 8, CURRENT_DATE + 35
-  FROM properties WHERE organization_id = org_id;
-
   INSERT INTO teams (organization_id, name, intervention_type, description, created_at)
   VALUES (org_id, 'Équipe Escale', 'CLEANING', 'Équipe fictive pour la remise en état des logements.', now());
 
