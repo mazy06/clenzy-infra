@@ -304,6 +304,7 @@ services:
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/quotes.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "roster=$$(cat /demo/team-roster.json)" -f /demo/teams.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "roster=$$(cat /demo/team-roster.json)" -f /demo/messaging.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/billing.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
@@ -323,6 +324,7 @@ services:
       - ./team-roster.json:/demo/team-roster.json:ro
       - ./teams.sql:/demo/teams.sql:ro
       - ./messaging.sql:/demo/messaging.sql:ro
+      - ./billing.sql:/demo/billing.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully
