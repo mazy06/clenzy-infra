@@ -18,6 +18,8 @@ L’écran Consommables contient 66 références par logement réparties entre l
 
 L’écran Prix dynamiques contient une grille fictive par logement depuis novembre 2026 jusqu’aux fêtes de l’année suivante au minimum. Les tarifs distinguent quatre profils géographiques, les saisons, les nuits du vendredi et du samedi, les promotions de semaine en automne et le réveillon. Chaque logement dispose de bornes tarifaires et de quatre stratégies d’occupation simulées. Les durées de séjour, le préavis et les nuits entre réservations varient selon le logement, la période et le jour d’arrivée.
 
+L’écran Promos & Vouchers contient sept codes et cinq campagnes automatiques fictives, avec des remises en pourcentage, des montants fixes et une nuit offerte. Les offres combinent périodes de validité, sélection de logements, canaux, conditions de séjour et plafonds d’utilisation.
+
 Le catalogue des prestataires contient 50 fiches fictives réparties dans 10 communes. Chaque fiche a un portrait, une zone d’intervention, deux offres tarifées et un emploi du temps hebdomadaire. Cinq fiches utilisent un rayon, quarante et une couvrent une ou plusieurs communes et quatre couvrent deux arrondissements de Marseille. Les offres utilisent le référentiel du PMS et les fiches sont rattachées au catalogue interne de l’organisation de démonstration.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
