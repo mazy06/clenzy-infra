@@ -16,6 +16,9 @@ http://{$DEMO_APP_HOST}:8080 {
 		file_server
 	}
 
+	# New cache keys replace legacy /maps URLs that could return the SPA.
+	@versionedMapAssets path /maps/v1/*
+	uri @versionedMapAssets replace /maps/v1/ /maps/ 1
 	@mapAssets {
 		method GET HEAD
 		path /maps/baitly.pmtiles /maps/world.pmtiles /maps/terrain.pmtiles /maps/assets/*
@@ -38,6 +41,8 @@ http://{$DEMO_APP_HOST}:8080 {
 	handle /maps/* {
 		respond 404
 	}
+
+	header /baitly-config.js Cache-Control "no-store"
 
 	handle /demo/status {
 		header Access-Control-Allow-Origin {$DEMO_PORTFOLIO_ORIGIN}

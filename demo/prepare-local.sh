@@ -54,6 +54,10 @@ config = {
     "VITE_APP_URL": origin,
     "VITE_ENV": "portfolio-demo",
     "VITE_BAITLY_CAPTCHA_ENABLED": "false",
+    "VITE_MAP_TILES_URL": "/maps/v1/baitly.pmtiles",
+    "VITE_MAP_WORLD_TILES_URL": "/maps/v1/world.pmtiles",
+    "VITE_MAP_TERRAIN_URL": "/maps/v1/terrain.pmtiles",
+    "VITE_MAP_ASSETS_URL": "/maps/v1/assets",
 }
 Path("demo-runtime/client/baitly-config.js").write_text("window.__baitlyConfig = " + json.dumps(config) + ";\n")
 CONFIG
