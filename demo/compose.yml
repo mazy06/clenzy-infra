@@ -281,6 +281,7 @@ services:
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/winter-planning.sql
         psql -X -f /demo/reservation-channels.sql
         psql -X -v "providers=$$(cat /demo/providers.json)" -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/providers.sql
+        psql -X -v issue_photos=/demo/issue-photos -f /demo/issues.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
@@ -288,6 +289,8 @@ services:
       - ./reservation-channels.sql:/demo/reservation-channels.sql:ro
       - ./providers.json:/demo/providers.json:ro
       - ./providers.sql:/demo/providers.sql:ro
+      - ./issues.sql:/demo/issues.sql:ro
+      - ./issue-photos:/demo/issue-photos:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully
