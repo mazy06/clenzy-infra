@@ -580,43 +580,54 @@
       "key": "01",
       "name": "Les Balais des Docks",
       "trade": "menage",
-      "city": "Marseille"
+      "city": "Marseille",
+      "coverage": "district",
+      "additional_district": "13201"
     },
     {
       "key": "02",
       "name": "Clé du Panier",
       "trade": "accueil",
-      "city": "Marseille"
+      "city": "Marseille",
+      "coverage": "district",
+      "additional_district": "13203"
     },
     {
       "key": "03",
       "name": "Atelier Watt du Sud",
       "trade": "electricite",
-      "city": "Marseille"
+      "city": "Marseille",
+      "coverage": "city"
     },
     {
       "key": "04",
       "name": "Studio Traverse Bleue",
       "trade": "photo",
-      "city": "Marseille"
+      "city": "Marseille",
+      "coverage": "district",
+      "additional_district": "13207"
     },
     {
       "key": "05",
       "name": "La Table de la Joliette",
       "trade": "cuisine",
-      "city": "Marseille"
+      "city": "Marseille",
+      "coverage": "district",
+      "additional_district": "13206"
     },
     {
       "key": "06",
       "name": "Linge du Port",
       "trade": "linge",
-      "city": "Nice"
+      "city": "Nice",
+      "coverage": "city"
     },
     {
       "key": "07",
       "name": "Accueil des Orangers",
       "trade": "conciergerie",
-      "city": "Nice"
+      "city": "Nice",
+      "coverage": "city"
     },
     {
       "key": "08",
@@ -640,13 +651,15 @@
       "key": "11",
       "name": "Passage du Safranier",
       "trade": "accueil",
-      "city": "Antibes"
+      "city": "Antibes",
+      "coverage": "city"
     },
     {
       "key": "12",
       "name": "Bassin des Remparts",
       "trade": "piscine",
-      "city": "Antibes"
+      "city": "Antibes",
+      "coverage": "city"
     },
     {
       "key": "13",
@@ -658,7 +671,8 @@
       "key": "14",
       "name": "La Promenade des Pattes",
       "trade": "animaux",
-      "city": "Antibes"
+      "city": "Antibes",
+      "coverage": "city"
     },
     {
       "key": "15",
@@ -670,13 +684,15 @@
       "key": "16",
       "name": "Maison Agrume Services",
       "trade": "menage",
-      "city": "Menton"
+      "city": "Menton",
+      "coverage": "city"
     },
     {
       "key": "17",
       "name": "Le Fil des Citrons",
       "trade": "linge",
-      "city": "Menton"
+      "city": "Menton",
+      "coverage": "city"
     },
     {
       "key": "18",
@@ -688,7 +704,8 @@
       "key": "19",
       "name": "Atelier Murmure",
       "trade": "travaux",
-      "city": "Menton"
+      "city": "Menton",
+      "coverage": "city"
     },
     {
       "key": "20",
@@ -700,7 +717,8 @@
       "key": "21",
       "name": "Escale des Roches",
       "trade": "conciergerie",
-      "city": "Cassis"
+      "city": "Cassis",
+      "coverage": "city"
     },
     {
       "key": "22",
@@ -712,7 +730,8 @@
       "key": "23",
       "name": "Terrasses du Pin Blanc",
       "trade": "jardin",
-      "city": "Cassis"
+      "city": "Cassis",
+      "coverage": "city"
     },
     {
       "key": "24",
@@ -730,13 +749,15 @@
       "key": "26",
       "name": "Coton de la Bastide",
       "trade": "linge",
-      "city": "Grasse"
+      "city": "Grasse",
+      "coverage": "city"
     },
     {
       "key": "27",
       "name": "Courant des Parfums",
       "trade": "electricite",
-      "city": "Grasse"
+      "city": "Grasse",
+      "coverage": "city"
     },
     {
       "key": "28",
@@ -760,7 +781,8 @@
       "key": "31",
       "name": "Reflets du Baou",
       "trade": "menage",
-      "city": "Vence"
+      "city": "Vence",
+      "coverage": "city"
     },
     {
       "key": "32",
@@ -778,7 +800,8 @@
       "key": "34",
       "name": "Jardin du Collet",
       "trade": "jardin",
-      "city": "Vence"
+      "city": "Vence",
+      "coverage": "city"
     },
     {
       "key": "35",
@@ -790,7 +813,8 @@
       "key": "36",
       "name": "Conciergerie du Passage",
       "trade": "conciergerie",
-      "city": "Aix-en-Provence"
+      "city": "Aix-en-Provence",
+      "coverage": "city"
     },
     {
       "key": "37",
@@ -802,7 +826,8 @@
       "key": "38",
       "name": "Courant du Tholonet",
       "trade": "electricite",
-      "city": "Aix-en-Provence"
+      "city": "Aix-en-Provence",
+      "coverage": "city"
     },
     {
       "key": "39",
@@ -820,7 +845,8 @@
       "key": "41",
       "name": "Clé des Îles d’Or",
       "trade": "accueil",
-      "city": "Hyères"
+      "city": "Hyères",
+      "coverage": "city"
     },
     {
       "key": "42",
@@ -832,7 +858,8 @@
       "key": "43",
       "name": "Bassin des Palmiers",
       "trade": "piscine",
-      "city": "Hyères"
+      "city": "Hyères",
+      "coverage": "city"
     },
     {
       "key": "44",
@@ -850,7 +877,8 @@
       "key": "46",
       "name": "Maison Camargue Propre",
       "trade": "menage",
-      "city": "Arles"
+      "city": "Arles",
+      "coverage": "city"
     },
     {
       "key": "47",
@@ -874,7 +902,8 @@
       "key": "50",
       "name": "À Pied dans les Arènes",
       "trade": "guide",
-      "city": "Arles"
+      "city": "Arles",
+      "coverage": "city"
     }
   ]
 }

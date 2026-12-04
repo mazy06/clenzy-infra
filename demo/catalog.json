@@ -18,7 +18,8 @@
       "atelier-des-docks-interieur"
     ],
     "latitude": 43.3057,
-    "longitude": 5.3663
+    "longitude": 5.3663,
+    "arrondissement": "13202"
   },
   {
     "name": "Terrasse du Port",

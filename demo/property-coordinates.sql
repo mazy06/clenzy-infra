@@ -15,9 +15,11 @@ $$;
 
 -- Points indicatifs dans les communes du catalogue. Les adresses de la démo sont fictives.
 UPDATE properties p
-SET latitude = fixture.latitude, longitude = fixture.longitude
+SET latitude = coalesce(p.latitude, fixture.latitude), longitude = coalesce(p.longitude, fixture.longitude),
+    department = coalesce(p.department, left(fixture.postal_code, 2)),
+    arrondissement = coalesce(p.arrondissement, fixture.arrondissement)
 FROM jsonb_to_recordset(:'catalog'::jsonb) AS fixture(
-       name text, city text, latitude double precision, longitude double precision
+       name text, city text, postal_code text, arrondissement text, latitude double precision, longitude double precision
      ),
      organizations o,
      users u
@@ -30,6 +32,7 @@ WHERE o.slug = 'portfolio-demo'
   AND p.city = fixture.city
   AND fixture.latitude BETWEEN -90 AND 90
   AND fixture.longitude BETWEEN -180 AND 180
-  AND (p.latitude IS NULL OR p.longitude IS NULL);
+  AND (p.latitude IS NULL OR p.longitude IS NULL OR p.department IS NULL
+       OR (p.arrondissement IS NULL AND fixture.arrondissement IS NOT NULL));
 
 COMMIT;

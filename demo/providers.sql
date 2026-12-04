@@ -27,10 +27,13 @@ WITH input AS (
   )
 )
 SELECT p.key, p.name, p.trade, p.city, l.postal_code,
+       CASE WHEN p.coverage = 'district' THEN '13202' END AS arrondissement,
+       p.additional_district,
        md5('baitly-demo-provider:' || p.key)::uuid AS public_ref,
        l.latitude + ((p.key::integer - 1) % 5 - 2) * 0.006 AS latitude,
        l.longitude + ((p.key::integer - 1) % 5 - 2) * 0.004 AS longitude,
        CASE
+         WHEN p.coverage IN ('city', 'district') THEN NULL
          WHEN p.trade = 'chauffeur' THEN 52 + (p.key::integer % 4) * 4
          WHEN p.city = 'Nice' AND p.trade = 'serrure' THEN 52
          ELSE 16 + (p.key::integer % 6) * 4
@@ -43,7 +46,9 @@ SELECT p.key, p.name, p.trade, p.city, l.postal_code,
           ', ' ORDER BY day.value::int)
         FROM jsonb_array_elements_text(trade_data.details -> 'days') AS day(value)) AS days
 FROM input
-CROSS JOIN LATERAL jsonb_to_recordset(input.data -> 'providers') AS p(key text, name text, trade text, city text)
+CROSS JOIN LATERAL jsonb_to_recordset(input.data -> 'providers') AS p(
+  key text, name text, trade text, city text, coverage text, additional_district text
+)
 CROSS JOIN LATERAL (SELECT (input.data -> 'trades') -> p.trade AS details) trade_data
 JOIN locations l ON l.city = p.city;
 
@@ -81,8 +86,14 @@ INSERT INTO marketplace_providers (
 )
 SELECT fixture.public_ref, name, 'anon_prestataire-' || fixture.key || '@demo.invalid',
        details ->> 'headline',
-       concat(details ->> 'bio', ' Base à ', city, ', interventions dans un rayon de ', radius,
-              ' km. Horaires habituels ', days, ' de ', left(opens::text, 5), ' à ', left(closes::text, 5),
+       concat(details ->> 'bio', ' Base à ', city, '. ',
+              CASE
+                WHEN additional_district = '13201' THEN 'Interventions dans les 1er et 2e arrondissements.'
+                WHEN arrondissement IS NOT NULL THEN concat('Interventions dans les 2e et ', right(additional_district, 2)::int, 'e arrondissements.')
+                WHEN radius IS NOT NULL THEN concat('Interventions dans un rayon de ', radius, ' km.')
+                ELSE concat('Interventions sur la commune de ', city, '.')
+              END,
+              ' Horaires habituels ', days, ' de ', left(opens::text, 5), ' à ', left(closes::text, 5),
               '. Profil fictif de démonstration.'),
        :'origin' || '/demo-media/providers/' || fixture.key || '.webp',
        city, postal_code, 'FR', latitude, longitude, radius,
@@ -104,15 +115,23 @@ WHERE marketplace_providers.user_id IS NULL
       IS DISTINCT FROM
       (EXCLUDED.home_organization_id, EXCLUDED.engagement_mode, EXCLUDED.travel_radius_km, EXCLUDED.bio);
 
-UPDATE marketplace_provider_zones z SET radius_km = f.radius
+UPDATE marketplace_provider_zones z SET radius_km = f.radius, arrondissement = f.arrondissement
 FROM demo_provider_fixtures f JOIN marketplace_providers p USING (public_ref)
-WHERE z.provider_id = p.id AND z.city = f.city AND z.is_primary AND z.radius_km IS DISTINCT FROM f.radius;
+WHERE z.provider_id = p.id AND z.city = f.city AND z.is_primary
+  AND (z.radius_km, z.arrondissement) IS DISTINCT FROM (f.radius, f.arrondissement);
 
-INSERT INTO marketplace_provider_zones (provider_id, country_code, department, city, postal_code, radius_km, is_primary)
-SELECT p.id, 'FR', left(f.postal_code, 2), f.city, f.postal_code, f.radius, true
+INSERT INTO marketplace_provider_zones (provider_id, country_code, department, city, postal_code, radius_km, arrondissement, is_primary)
+SELECT p.id, 'FR', left(f.postal_code, 2), f.city, f.postal_code, f.radius, f.arrondissement, true
 FROM demo_provider_fixtures f JOIN marketplace_providers p USING (public_ref)
 WHERE p.user_id IS NULL AND NOT EXISTS (
-  SELECT 1 FROM marketplace_provider_zones z WHERE z.provider_id = p.id AND z.city = f.city
+  SELECT 1 FROM marketplace_provider_zones z WHERE z.provider_id = p.id AND z.city = f.city AND z.is_primary
+);
+
+INSERT INTO marketplace_provider_zones (provider_id, country_code, department, city, postal_code, arrondissement, is_primary)
+SELECT p.id, 'FR', '13', f.city, '130' || right(f.additional_district, 2), f.additional_district, false
+FROM demo_provider_fixtures f JOIN marketplace_providers p USING (public_ref)
+WHERE p.user_id IS NULL AND f.additional_district IS NOT NULL AND NOT EXISTS (
+  SELECT 1 FROM marketplace_provider_zones z WHERE z.provider_id = p.id AND z.arrondissement = f.additional_district
 );
 
 INSERT INTO marketplace_provider_services (
