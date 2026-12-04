@@ -14,8 +14,10 @@ Une fois la cible locale démarrée, ouvrir le cadre depuis le portfolio avec un
 
 ## Publication
 
-L’instance complète utilise davantage de ressources que le proxy du PMS partagé. Lancer `demo/check-capacity.py` avec la configuration Compose de la cible sur l’hôte envisagé. Réserver un hôte disposant de la marge requise si le VPS de staging reste sous ce seuil.
+La configuration publique demande 7 040 Mio de RAM et 4,05 vCPU disponibles, marge incluse. `demo/deploy.sh demo.baitly.fr https://<portfolio> --check-only` contrôle la capacité sur l’hôte de démo à partir de la configuration Compose.
 
 `demo/deploy.sh` accepte les références par digest des images Baitly dans `DEMO_CLIENT_IMAGE` et `DEMO_SERVER_IMAGE`, sans inspection ni modification des conteneurs du staging. `demo/demo.env.example` décrit les valeurs à placer dans un fichier privé sur la cible. Configurer le tunnel dédié pour `demo.baitly.fr` vers `http://edge:8080`, avec `demo.baitly.fr` comme en-tête Host. Renseigner le jeton du tunnel dans `DEMO_CLOUDFLARE_TUNNEL_TOKEN` et l’origine HTTPS du portfolio dans `DEMO_PORTFOLIO_ORIGIN`.
 
-Après recette publique en iframe, renseigner `https://demo.baitly.fr/demo/launch` dans le champ `url` de `public/baitly-demo.json` du portfolio.
+Installer Playwright et Chromium pour la recette. Avant d’activer l’URL, exécuter `PORTFOLIO_ORIGIN=https://<portfolio> node demo/check-public-browser.mjs --probe`. Le test ouvre le vrai PMS dans une iframe à l’origine du portfolio et vérifie le planning, la session de démonstration et les données de plusieurs modules.
+
+Renseigner ensuite `https://demo.baitly.fr/demo/launch` dans le champ `url` de `public/baitly-demo.json` et publier le portfolio. Relancer le même test sans `--probe` pour ouvrir la page publique et vérifier aussi le plein écran.
