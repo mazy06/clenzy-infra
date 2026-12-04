@@ -28,6 +28,8 @@ La messagerie contient 66 fils fictifs et 288 messages. Les 36 fils voyageurs so
 
 La facturation contient 36 factures de séjour, huit factures de prestation et deux avoirs rattachés à leur facture d’origine. Les écritures fictives illustrent les acomptes, soldes, tentatives refusées ou annulées et remboursements. Les encaissements fictifs par canal apparaissent séparément dans l’historique des paiements. Les pièces ne constituent pas des justificatifs comptables et le chargement ne contacte aucun prestataire de paiement.
 
+L’historique des documents contient 56 PDF fictifs. Les douze mandats sont rattachés aux logements. Les 24 états des lieux d’entrée et de sortie dépendent des réservations. Huit bons sont liés aux interventions et douze justificatifs permettent de retrouver les règlements et remboursements simulés. Le répertoire des PDF de démonstration est monté en lecture seule dans le serveur. Le PMS utilise son API authentifiée pour servir les fichiers.
+
 Le catalogue des prestataires contient 50 fiches fictives réparties dans 10 communes. Chaque fiche a un portrait, une zone d’intervention, deux offres tarifées et un emploi du temps hebdomadaire. Cinq fiches utilisent un rayon, quarante et une couvrent une ou plusieurs communes et quatre couvrent deux arrondissements de Marseille. Les offres utilisent le référentiel du PMS et les fiches sont rattachées au catalogue interne de l’organisation de démonstration.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
