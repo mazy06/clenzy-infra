@@ -597,7 +597,8 @@
       "name": "Atelier Watt du Sud",
       "trade": "electricite",
       "city": "Marseille",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Cassis"
     },
     {
       "key": "04",
@@ -620,72 +621,86 @@
       "name": "Linge du Port",
       "trade": "linge",
       "city": "Nice",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Èze"
     },
     {
       "key": "07",
       "name": "Accueil des Orangers",
       "trade": "conciergerie",
       "city": "Nice",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Saint-Martin-Vésubie"
     },
     {
       "key": "08",
       "name": "Serrures du Cap",
       "trade": "serrure",
-      "city": "Nice"
+      "city": "Nice",
+      "coverage": "radius"
     },
     {
       "key": "09",
       "name": "Épure Côte d’Azur",
       "trade": "bien-etre",
-      "city": "Nice"
+      "city": "Nice",
+      "coverage": "city",
+      "additional_city": "Vence"
     },
     {
       "key": "10",
       "name": "Routes du Rivage",
       "trade": "chauffeur",
-      "city": "Nice"
+      "city": "Nice",
+      "coverage": "radius"
     },
     {
       "key": "11",
       "name": "Passage du Safranier",
       "trade": "accueil",
       "city": "Antibes",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Nice"
     },
     {
       "key": "12",
       "name": "Bassin des Remparts",
       "trade": "piscine",
       "city": "Antibes",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Grasse"
     },
     {
       "key": "13",
       "name": "Eau Claire du Fort",
       "trade": "plomberie",
-      "city": "Antibes"
+      "city": "Antibes",
+      "coverage": "city",
+      "additional_city": "Vence"
     },
     {
       "key": "14",
       "name": "La Promenade des Pattes",
       "trade": "animaux",
       "city": "Antibes",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Nice"
     },
     {
       "key": "15",
       "name": "Cadre d’Antipolis",
       "trade": "photo",
-      "city": "Antibes"
+      "city": "Antibes",
+      "coverage": "city",
+      "additional_city": "Grasse"
     },
     {
       "key": "16",
       "name": "Maison Agrume Services",
       "trade": "menage",
       "city": "Menton",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Èze"
     },
     {
       "key": "17",
@@ -698,7 +713,9 @@
       "key": "18",
       "name": "Jardin des Restanques",
       "trade": "jardin",
-      "city": "Menton"
+      "city": "Menton",
+      "coverage": "city",
+      "additional_city": "Èze"
     },
     {
       "key": "19",
@@ -711,46 +728,54 @@
       "key": "20",
       "name": "Sentiers du Citronnier",
       "trade": "guide",
-      "city": "Menton"
+      "city": "Menton",
+      "coverage": "city",
+      "additional_city": "Nice"
     },
     {
       "key": "21",
       "name": "Escale des Roches",
       "trade": "conciergerie",
       "city": "Cassis",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Marseille"
     },
     {
       "key": "22",
       "name": "Calanque Plomberie",
       "trade": "plomberie",
-      "city": "Cassis"
+      "city": "Cassis",
+      "coverage": "radius"
     },
     {
       "key": "23",
       "name": "Terrasses du Pin Blanc",
       "trade": "jardin",
       "city": "Cassis",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Hyères"
     },
     {
       "key": "24",
       "name": "Lumière du Cap Canaille",
       "trade": "photo",
-      "city": "Cassis"
+      "city": "Cassis",
+      "coverage": "city"
     },
     {
       "key": "25",
       "name": "Circuit du Bestouan",
       "trade": "guide",
-      "city": "Cassis"
+      "city": "Cassis",
+      "coverage": "city"
     },
     {
       "key": "26",
       "name": "Coton de la Bastide",
       "trade": "linge",
       "city": "Grasse",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Vence"
     },
     {
       "key": "27",
@@ -763,38 +788,47 @@
       "key": "28",
       "name": "Bassin des Oliviers",
       "trade": "piscine",
-      "city": "Grasse"
+      "city": "Grasse",
+      "coverage": "city",
+      "additional_city": "Antibes"
     },
     {
       "key": "29",
       "name": "Atelier des Mimosas",
       "trade": "travaux",
-      "city": "Grasse"
+      "city": "Grasse",
+      "coverage": "city",
+      "additional_city": "Vence"
     },
     {
       "key": "30",
       "name": "Papilles du Vallon",
       "trade": "cuisine",
-      "city": "Grasse"
+      "city": "Grasse",
+      "coverage": "city"
     },
     {
       "key": "31",
       "name": "Reflets du Baou",
       "trade": "menage",
       "city": "Vence",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Grasse"
     },
     {
       "key": "32",
       "name": "Clefs des Remparts",
       "trade": "serrure",
-      "city": "Vence"
+      "city": "Vence",
+      "coverage": "city",
+      "additional_city": "Grasse"
     },
     {
       "key": "33",
       "name": "Vigie des Bastides",
       "trade": "nuisibles",
-      "city": "Vence"
+      "city": "Vence",
+      "coverage": "city"
     },
     {
       "key": "34",
@@ -807,20 +841,24 @@
       "key": "35",
       "name": "Studio Calme des Baous",
       "trade": "bien-etre",
-      "city": "Vence"
+      "city": "Vence",
+      "coverage": "city"
     },
     {
       "key": "36",
       "name": "Conciergerie du Passage",
       "trade": "conciergerie",
       "city": "Aix-en-Provence",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Marseille"
     },
     {
       "key": "37",
       "name": "Atelier Eau des Fontaines",
       "trade": "plomberie",
-      "city": "Aix-en-Provence"
+      "city": "Aix-en-Provence",
+      "coverage": "city",
+      "additional_city": "Cassis"
     },
     {
       "key": "38",
@@ -833,45 +871,52 @@
       "key": "39",
       "name": "Service Bastide Sereine",
       "trade": "nuisibles",
-      "city": "Aix-en-Provence"
+      "city": "Aix-en-Provence",
+      "coverage": "city"
     },
     {
       "key": "40",
       "name": "Transferts de la Sainte-Victoire",
       "trade": "chauffeur",
-      "city": "Aix-en-Provence"
+      "city": "Aix-en-Provence",
+      "coverage": "radius"
     },
     {
       "key": "41",
       "name": "Clé des Îles d’Or",
       "trade": "accueil",
       "city": "Hyères",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Cassis"
     },
     {
       "key": "42",
       "name": "Serrure des Salins",
       "trade": "serrure",
-      "city": "Hyères"
+      "city": "Hyères",
+      "coverage": "city"
     },
     {
       "key": "43",
       "name": "Bassin des Palmiers",
       "trade": "piscine",
       "city": "Hyères",
-      "coverage": "city"
+      "coverage": "city",
+      "additional_city": "Cassis"
     },
     {
       "key": "44",
       "name": "Escales de la Presqu’île",
       "trade": "chauffeur",
-      "city": "Hyères"
+      "city": "Hyères",
+      "coverage": "radius"
     },
     {
       "key": "45",
       "name": "Pattes du Littoral",
       "trade": "animaux",
-      "city": "Hyères"
+      "city": "Hyères",
+      "coverage": "city"
     },
     {
       "key": "46",
@@ -884,19 +929,23 @@
       "key": "47",
       "name": "Vigie du Rhône",
       "trade": "nuisibles",
-      "city": "Arles"
+      "city": "Arles",
+      "coverage": "city"
     },
     {
       "key": "48",
       "name": "Les Finitions de Trinquetaille",
       "trade": "travaux",
-      "city": "Arles"
+      "city": "Arles",
+      "coverage": "city",
+      "additional_city": "Aix-en-Provence"
     },
     {
       "key": "49",
       "name": "Menus des Alpilles",
       "trade": "cuisine",
-      "city": "Arles"
+      "city": "Arles",
+      "coverage": "city"
     },
     {
       "key": "50",

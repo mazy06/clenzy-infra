@@ -29,6 +29,7 @@ WITH input AS (
 SELECT p.key, p.name, p.trade, p.city, l.postal_code,
        CASE WHEN p.coverage = 'district' THEN '13202' END AS arrondissement,
        p.additional_district,
+       p.additional_city, additional.postal_code AS additional_postal_code,
        md5('baitly-demo-provider:' || p.key)::uuid AS public_ref,
        l.latitude + ((p.key::integer - 1) % 5 - 2) * 0.006 AS latitude,
        l.longitude + ((p.key::integer - 1) % 5 - 2) * 0.004 AS longitude,
@@ -47,10 +48,12 @@ SELECT p.key, p.name, p.trade, p.city, l.postal_code,
         FROM jsonb_array_elements_text(trade_data.details -> 'days') AS day(value)) AS days
 FROM input
 CROSS JOIN LATERAL jsonb_to_recordset(input.data -> 'providers') AS p(
-  key text, name text, trade text, city text, coverage text, additional_district text
+  key text, name text, trade text, city text, coverage text, additional_district text,
+  additional_city text
 )
 CROSS JOIN LATERAL (SELECT (input.data -> 'trades') -> p.trade AS details) trade_data
-JOIN locations l ON l.city = p.city;
+JOIN locations l ON l.city = p.city
+LEFT JOIN locations additional ON additional.city = p.additional_city;
 
 CREATE TEMP TABLE demo_provider_offers ON COMMIT DROP AS
 SELECT fixture.public_ref, item.id AS service_item_id, item.category_id,
@@ -68,10 +71,12 @@ BEGIN
   IF (SELECT count(*) FROM demo_provider_fixtures) <> 50
      OR (SELECT count(DISTINCT key) FROM demo_provider_fixtures WHERE key ~ '^(0[1-9]|[1-4][0-9]|50)$') <> 50
      OR (SELECT count(*) FROM demo_provider_offers) <> 100
+     OR (SELECT count(*) FROM demo_provider_fixtures WHERE radius IS NOT NULL) <> 5
      OR EXISTS (
        SELECT 1 FROM demo_provider_fixtures
        WHERE latitude IS NULL OR longitude IS NULL OR details IS NULL
           OR days IS NULL OR opens IS NULL OR closes IS NULL OR opens >= closes
+          OR (additional_city IS NOT NULL AND (additional_postal_code IS NULL OR additional_city = city))
      ) THEN
     RAISE EXCEPTION 'Catalogue de démonstration incomplet (50 prestataires, 100 offres attendues)';
   END IF;
@@ -91,6 +96,7 @@ SELECT fixture.public_ref, name, 'anon_prestataire-' || fixture.key || '@demo.in
                 WHEN additional_district = '13201' THEN 'Interventions dans les 1er et 2e arrondissements.'
                 WHEN arrondissement IS NOT NULL THEN concat('Interventions dans les 2e et ', right(additional_district, 2)::int, 'e arrondissements.')
                 WHEN radius IS NOT NULL THEN concat('Interventions dans un rayon de ', radius, ' km.')
+                WHEN additional_city IS NOT NULL THEN concat('Communes d’intervention : ', city, ' et ', additional_city, '.')
                 ELSE concat('Interventions sur la commune de ', city, '.')
               END,
               ' Horaires habituels ', days, ' de ', left(opens::text, 5), ' à ', left(closes::text, 5),
@@ -132,6 +138,13 @@ SELECT p.id, 'FR', '13', f.city, '130' || right(f.additional_district, 2), f.add
 FROM demo_provider_fixtures f JOIN marketplace_providers p USING (public_ref)
 WHERE p.user_id IS NULL AND f.additional_district IS NOT NULL AND NOT EXISTS (
   SELECT 1 FROM marketplace_provider_zones z WHERE z.provider_id = p.id AND z.arrondissement = f.additional_district
+);
+
+INSERT INTO marketplace_provider_zones (provider_id, country_code, department, city, postal_code, is_primary)
+SELECT p.id, 'FR', left(f.additional_postal_code, 2), f.additional_city, f.additional_postal_code, false
+FROM demo_provider_fixtures f JOIN marketplace_providers p USING (public_ref)
+WHERE p.user_id IS NULL AND f.additional_city IS NOT NULL AND NOT EXISTS (
+  SELECT 1 FROM marketplace_provider_zones z WHERE z.provider_id = p.id AND z.city = f.additional_city
 );
 
 INSERT INTO marketplace_provider_services (
