@@ -232,10 +232,12 @@ services:
       - |
         psql -X -v ON_ERROR_STOP=1 -f /demo/seed.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/catalog.sql
+        psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/home-photos.sql
     volumes:
       - ./seed.sql:/demo/seed.sql:ro
       - ./demo-permissions.sql:/demo/demo-permissions.sql:ro
       - ./catalog.sql:/demo/catalog.sql:ro
+      - ./home-photos.sql:/demo/home-photos.sql:ro
       - ./catalog.json:/demo/catalog.json:ro
     depends_on:
       sample-account:
@@ -275,10 +277,12 @@ services:
       - |
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -v "origin=$$DEMO_APP_ORIGIN" -f /demo/link-travelers.sql
         psql -X -v "catalog=$$(cat /demo/catalog.json)" -f /demo/winter-planning.sql
+        psql -X -f /demo/reservation-channels.sql
     volumes:
       - ./catalog.json:/demo/catalog.json:ro
       - ./link-travelers.sql:/demo/link-travelers.sql:ro
       - ./winter-planning.sql:/demo/winter-planning.sql:ro
+      - ./reservation-channels.sql:/demo/reservation-channels.sql:ro
     depends_on:
       sample-guests:
         condition: service_completed_successfully

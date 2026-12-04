@@ -12,7 +12,11 @@
     "handle": "camille",
     "review": "La cuisine est très agréable et tout était prêt à notre arrivée. Nous avons beaucoup aimé le quartier.",
     "rating": 5,
-    "photo": "living"
+    "legacy_cover": "living",
+    "photos": [
+      "atelier-des-docks-couverture",
+      "atelier-des-docks-interieur"
+    ]
   },
   {
     "name": "Terrasse du Port",
@@ -27,7 +31,11 @@
     "handle": "lou",
     "review": "La terrasse est parfaite le matin. Les consignes d’arrivée étaient très claires.",
     "rating": 5,
-    "photo": "outdoor"
+    "legacy_cover": "outdoor",
+    "photos": [
+      "terrasse-du-port-couverture",
+      "terrasse-du-port-interieur"
+    ]
   },
   {
     "name": "Le Balcon des Citrons",
@@ -42,7 +50,11 @@
     "handle": "ines",
     "review": "On a pris le petit déjeuner sur le balcon chaque jour. La chambre est petite mais très confortable.",
     "rating": 5,
-    "photo": "bedroom"
+    "legacy_cover": "bedroom",
+    "photos": [
+      "balcon-des-citrons-couverture",
+      "balcon-des-citrons-interieur"
+    ]
   },
   {
     "name": "Studio du Marché",
@@ -57,7 +69,11 @@
     "handle": "nassim",
     "review": "Logement propre et bien équipé. Un peu animé tôt le matin les jours de marché.",
     "rating": 4,
-    "photo": "kitchen"
+    "legacy_cover": "kitchen",
+    "photos": [
+      "studio-du-marche-couverture",
+      "studio-du-marche-interieur"
+    ]
   },
   {
     "name": "Maison des Pins",
@@ -72,7 +88,11 @@
     "handle": "elise",
     "review": "Toute la famille a profité de l’extérieur. Le niveau d’équipement nous a facilité le séjour.",
     "rating": 5,
-    "photo": "outdoor"
+    "legacy_cover": "outdoor",
+    "photos": [
+      "maison-des-pins-couverture",
+      "maison-des-pins-interieur"
+    ]
   },
   {
     "name": "Refuge des Cimes",
@@ -87,7 +107,11 @@
     "handle": "malo",
     "review": "Pratique pour partir marcher tôt. Les lits superposés ont beaucoup plu aux enfants.",
     "rating": 5,
-    "photo": "bedroom-bunk"
+    "legacy_cover": "bedroom-bunk",
+    "photos": [
+      "refuge-des-cimes-couverture",
+      "refuge-des-cimes-interieur"
+    ]
   },
   {
     "name": "Duplex de la Verrerie",
@@ -102,7 +126,11 @@
     "handle": "salome",
     "review": "Beaucoup de charme et une arrivée simple. L’escalier est un peu raide avec de grosses valises.",
     "rating": 4,
-    "photo": "living"
+    "legacy_cover": "living",
+    "photos": [
+      "duplex-de-la-verrerie-couverture",
+      "duplex-de-la-verrerie-interieur"
+    ]
   },
   {
     "name": "L’Escale du Lavoir",
@@ -117,7 +145,11 @@
     "handle": "romain",
     "review": "Le logement est paisible et très soigné. Les recommandations de promenade étaient bien choisies.",
     "rating": 5,
-    "photo": "entrance"
+    "legacy_cover": "entrance",
+    "photos": [
+      "escale-du-lavoir-couverture",
+      "escale-du-lavoir-interieur"
+    ]
   },
   {
     "name": "Cour des Lavandes",
@@ -132,7 +164,11 @@
     "handle": "maya",
     "review": "Très bonne literie, mais on aurait apprécié une deuxième lampe de lecture.",
     "rating": 4,
-    "photo": "bedroom"
+    "legacy_cover": "bedroom",
+    "photos": [
+      "cour-des-lavandes-couverture",
+      "cour-des-lavandes-interieur"
+    ]
   },
   {
     "name": "Le Patio des Salins",
@@ -147,7 +183,11 @@
     "handle": "alex",
     "review": "Bel emplacement pour le vélo. Le patio était très agréable après une journée dehors.",
     "rating": 5,
-    "photo": "outdoor"
+    "legacy_cover": "outdoor",
+    "photos": [
+      "patio-des-salins-couverture",
+      "patio-des-salins-interieur"
+    ]
   },
   {
     "name": "Les Deux Arches",
@@ -162,7 +202,11 @@
     "handle": "jeanne",
     "review": "Espace bien agencé et proche de nos visites. Le guide de la maison nous a été utile.",
     "rating": 5,
-    "photo": "hallway"
+    "legacy_cover": "hallway",
+    "photos": [
+      "les-deux-arches-couverture",
+      "les-deux-arches-interieur"
+    ]
   },
   {
     "name": "La Chambre du Belvédère",
@@ -177,6 +221,10 @@
     "handle": "gabriel",
     "review": "Chambre très propre et calme. Vraiment bien pour une étape de deux nuits.",
     "rating": 4,
-    "photo": "bedroom-twin"
+    "legacy_cover": "bedroom-twin",
+    "photos": [
+      "chambre-du-belvedere-couverture",
+      "chambre-du-belvedere-interieur"
+    ]
   }
 ]

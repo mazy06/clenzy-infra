@@ -5,7 +5,7 @@ CREATE TEMP TABLE demo_catalog ON COMMIT DROP AS
 SELECT row_number() OVER ()::integer AS position, *
 FROM jsonb_to_recordset(:'catalog'::jsonb) AS fixture(
   name text, city text, postal_code text, address text, type text, price integer,
-  capacity integer, description text, first_name text, handle text, review text, rating integer, photo text
+  capacity integer, description text, first_name text, handle text, review text, rating integer
 );
 SELECT set_config('baitly_demo.media_origin', :'origin', true) IS NOT NULL AS origin_set \gset
 
@@ -49,29 +49,6 @@ BEGIN
       UPDATE properties p SET description = fixture.description
       WHERE p.id = target_property AND (p.description IS NULL OR btrim(p.description) = '');
     END IF;
-
-    IF fixture.photo !~ '^[a-z-]+$' THEN
-      RAISE EXCEPTION 'Nom de visuel de logement invalide';
-    END IF;
-    INSERT INTO property_photos (property_id, organization_id, external_url, original_filename,
-                                 content_type, file_size, data, sort_order, caption, source)
-    SELECT target_property, org_id, media || 'homes/' || image.name || '.webp', image.name || '.webp',
-           'image/webp', octet_length(bytes.data), bytes.data, image.rank, image.label, 'MANUAL'
-    FROM (VALUES (fixture.photo, 0, 'Vue principale'),
-                 (CASE WHEN fixture.photo = 'kitchen' THEN 'living' ELSE 'kitchen' END, 1, 'Espace de vie'))
-         AS image(name, rank, label)
-    CROSS JOIN LATERAL (SELECT pg_read_binary_file('/demo-home-media/' || image.name || '.webp') AS data) bytes
-    WHERE NOT EXISTS (SELECT 1 FROM property_photos photo WHERE photo.property_id = target_property
-                      AND photo.external_url = media || 'homes/' || image.name || '.webp');
-
-    UPDATE property_photos photo
-    SET data = pg_read_binary_file('/demo-home-media/' || photo.original_filename)
-    WHERE photo.property_id = target_property AND photo.organization_id = org_id
-      AND photo.data IS NULL AND photo.original_filename ~ '^[a-z-]+[.]webp$'
-      AND photo.external_url = media || 'homes/' || photo.original_filename;
-    UPDATE property_photos photo SET file_size = octet_length(photo.data)
-    WHERE photo.property_id = target_property AND photo.organization_id = org_id
-      AND photo.file_size IS NULL AND photo.external_url = media || 'homes/' || photo.original_filename;
 
     FOR stay IN
       SELECT times.label, times.first_day, times.nights,
