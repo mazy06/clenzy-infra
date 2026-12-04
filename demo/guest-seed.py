@@ -1,6 +1,7 @@
 """Crée des profils fictifs via le PMS pour utiliser son chiffrement des voyageurs."""
 import json
 import sys
+from pathlib import Path
 from urllib.request import Request
 
 import launcher
@@ -21,13 +22,15 @@ def populate(request=launcher.request_json, token_provider=launcher.demo_token, 
     if organization != "Baitly Démonstration":
         raise ValueError("Le peuplement des voyageurs exige l’organisation de démonstration isolée")
 
-    for first_name, email_prefix in (("Camille", "camille"), ("Lou", "lou")):
+    catalog = json.loads(Path(__file__).with_name("catalog.json").read_text())
+    for item in catalog:
         fields = {
-            "firstName": first_name,
+            "firstName": item["first_name"],
             "lastName": "Démo",
-            "email": f"{email_prefix}@example.invalid",
+            "email": f'{item["handle"]}@example.invalid',
             "language": "fr",
             "countryCode": "FR",
+            "notes": f'Fiche fictive de démo · {item["handle"]}',
         }
         request(Request(SERVER + "/guests", headers=headers, data=json.dumps(fields).encode()))
 

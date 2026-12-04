@@ -10,6 +10,12 @@ http://{$DEMO_APP_HOST}:8080 {
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'self' {$DEMO_PORTFOLIO_ORIGIN}"
 	}
 
+	handle_path /demo-media/* {
+		root * /srv/demo-media
+		header Cache-Control "public, max-age=3600"
+		file_server
+	}
+
 	handle /demo/status {
 		header Access-Control-Allow-Origin {$DEMO_PORTFOLIO_ORIGIN}
 		header Cache-Control "no-store"

@@ -2,7 +2,9 @@
 
 Cette cible embarque le client et le serveur Baitly complets avec le rôle habituel d’un hôte. Elle utilise des images Baitly, PostgreSQL, Keycloak, Redis, Kafka et Gotenberg dédiés. Elle ne se connecte à aucun réseau Docker de `app.clenzy.fr`. Les services métier n’ont pas de route réseau sortante. Le navigateur accède au proxy, et seul le connecteur Cloudflare a une sortie Internet en mode public.
 
-L’environnement contient deux logements, deux séjours, les jours bloqués correspondants, des tarifs saisonniers, une équipe, une demande et son intervention, une facture brouillon, un modèle d’e-mail et une règle d’automatisation désactivée. Le compte de démonstration et les deux fiches voyageurs sont créés via l’API native afin de conserver le chiffrement habituel. Le script SQL refuse une base dépourvue du marqueur créé à l’initialisation de la démo. Les volumes métier sont temporaires. Cette démo partage les données fictives entre visiteurs de sa propre instance.
+L’environnement contient douze logements avec descriptions et photos, trente-six séjours, les jours bloqués correspondants, treize interventions, douze demandes de prestation visibles dans le planning hôte, des tarifs saisonniers, des avis voyageurs, une équipe, une facture brouillon, un modèle d’e-mail et une règle d’automatisation désactivée. Le compte de démonstration et les douze fiches voyageurs sont créés via l’API native afin de conserver le chiffrement habituel. Les scripts SQL exigent le marqueur de la base isolée. Les dates initiales s’appuient sur le jour du peuplement. Les volumes métier sont temporaires. Cette démo partage les données fictives entre visiteurs de sa propre instance.
+
+Les images des logements reprennent les visuels de pièces Baitly du dépôt applicatif. Les portraits de `demo/media/guests/` ont été générés avec ImageGen à partir d’une planche de douze adultes fictifs photographiés en lumière naturelle, puis exportés en WebP. Caddy sert les médias depuis la même origine que le PMS.
 
 Les utilisateurs disposent de la navigation du PMS complet avec les droits de leur rôle. Les intégrations distantes sont déconnectées du bac à sable. Les paiements, transmissions OTA, envois réels et commandes d’appareils ne sont donc pas des scénarios exécutables. Aucun jeton ni compte client de staging n’est copié.
 
@@ -14,7 +16,7 @@ Une fois la cible locale démarrée, ouvrir le cadre depuis le portfolio avec un
 
 ## Publication
 
-La configuration publique demande 7 040 Mio de RAM et 4,05 vCPU disponibles, marge incluse. `demo/deploy.sh demo.baitly.fr https://<portfolio> --check-only` contrôle la capacité sur l’hôte de démo à partir de la configuration Compose.
+La configuration publique demande 7 136 Mio de RAM et 4,15 vCPU disponibles, marge incluse. `demo/deploy.sh demo.baitly.fr https://<portfolio> --check-only` contrôle la capacité sur l’hôte de démo à partir de la configuration Compose.
 
 `demo/deploy.sh` accepte les références par digest des images Baitly dans `DEMO_CLIENT_IMAGE` et `DEMO_SERVER_IMAGE`, sans inspection ni modification des conteneurs du staging. `demo/demo.env.example` décrit les valeurs à placer dans un fichier privé sur la cible. Configurer le tunnel dédié pour `demo.baitly.fr` vers `http://edge:8080`, avec `demo.baitly.fr` comme en-tête Host. Renseigner le jeton du tunnel dans `DEMO_CLOUDFLARE_TUNNEL_TOKEN` et l’origine HTTPS du portfolio dans `DEMO_PORTFOLIO_ORIGIN`.
 
